@@ -43,3 +43,6 @@ next-env.d.ts
 # 개발이 끝난 뒤 정리해서 올림
 /docs/
 /drafts/
+
+# Panda
+styled-system

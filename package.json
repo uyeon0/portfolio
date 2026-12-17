@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prepare": "panda codegen",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -17,6 +18,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@pandacss/dev": "^2.7.0",
+    "@pandacss/preset-base": "^2.7.0",
     "@types/node": "^20",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
