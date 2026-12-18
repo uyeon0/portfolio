@@ -18,8 +18,7 @@ export default defineConfig({
       color: 'ink',
       minHeight: '100vh',
       WebkitFontSmoothing: 'antialiased',
-      background:
-        'radial-gradient(120% 70% at 50% 38%, token(colors.sky.glow) 0%, transparent 60%) fixed, linear-gradient(180deg, token(colors.sky.top), token(colors.sky.bottom)) fixed',
+      background: 'paper',
     },
     '::selection': { background: 'lemon/70' },
     a: {
@@ -45,14 +44,10 @@ export default defineConfig({
     breakpoints: { md: '720px' },
     tokens: {
       colors: {
-        ink: { value: '#1d3346' }, // 글자
+        ink: { value: '#222222' }, // 글자
         white: { value: '#ffffff' }, // 면
         lemon: { value: '#ffd84d' }, // 강조
-        sky: {
-          top: { value: '#d6e8f4' },
-          bottom: { value: '#c7dcec' },
-          glow: { value: '#eef6fb' },
-        },
+        paper: { value: '#f3f3f1' }, // 바탕
         transparent: { value: 'transparent' },
         current: { value: 'currentColor' },
       },
