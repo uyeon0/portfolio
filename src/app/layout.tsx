@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Header from '@/components/Header';
 import { meta } from '@/content/site';
 import { token } from 'styled-system/tokens';
 import './globals.css';
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
