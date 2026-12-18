@@ -11,6 +11,8 @@ export const profile = {
     '예시 소개 글이에요. 무엇을 고민하는 사람인지 한 문장, 실제로 걸리는 것을 지우고 단순하게 만든 경험 한 문장으로 채워요.',
 };
 
+export const documents: { label: string; href?: string }[] = [{ label: 'Resume' }, { label: 'Portfolio (PDF)' }];
+
 export const meta = {
   title: '홍길동',
   description: '걸리는 것을 지우고, 복잡한 것은 단순하게.',

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { meta } from '@/content/site';
 import { token } from 'styled-system/tokens';
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
