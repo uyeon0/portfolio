@@ -12,7 +12,7 @@ export default defineConfig({
 
   globalCss: {
     html: { scrollBehavior: 'smooth' },
-    'html.win-open': { overflow: 'hidden' },
+    'html:has(dialog[open])': { overflow: 'hidden' },
     body: {
       fontFamily: 'body',
       color: 'ink',
@@ -48,6 +48,11 @@ export default defineConfig({
         white: { value: '#ffffff' }, // 면
         lemon: { value: '#ffd84d' }, // 강조
         paper: { value: '#f3f3f1' }, // 바탕
+        // 브라우저 창 신호등
+        light: {
+          close: { value: '#ff5f57' },
+          zoom: { value: '#28c840' },
+        },
         transparent: { value: 'transparent' },
         current: { value: 'currentColor' },
       },
@@ -80,6 +85,7 @@ export default defineConfig({
         browser: { gap: { value: '2px' } },
       },
       radii: {
+        0: { value: '0' },
         sm: { value: '8px' }, // 작은 모서리
         md: { value: '16px' }, // 큰 모서리
         full: { value: '9999px' }, // 알약, 원형

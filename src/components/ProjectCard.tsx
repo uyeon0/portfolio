@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { Project } from '@/content/projects';
 import { css } from 'styled-system/css';
 
@@ -6,7 +7,7 @@ type Props = { project: Project; withYear?: boolean };
 
 export default function ProjectCard({ project, withYear = false }: Props) {
   return (
-    <div>
+    <Link href={`/projects/${project.slug}`} scroll={false} className={card}>
       <div className={frame} style={{ backgroundColor: project.color }}>
         <Image
           src={project.cover}
@@ -18,10 +19,11 @@ export default function ProjectCard({ project, withYear = false }: Props) {
       </div>
       <h3 className={name}>{project.name}</h3>
       {withYear && <p className={year}>{project.year}</p>}
-    </div>
+    </Link>
   );
 }
 
+const card = css({ display: 'block', textDecorationLine: 'none' });
 const frame = css({ rounded: 'md', overflow: 'hidden' });
 const image = css({ display: 'block', w: 'full', h: 'auto' });
 const name = css({ mt: '16', fontSize: 'md', fontWeight: 'semibold' });
