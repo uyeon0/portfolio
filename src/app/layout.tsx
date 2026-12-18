@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { token } from '../../styled-system/tokens';
+import { token } from 'styled-system/tokens';
 import { meta } from '@/content/site';
 import './globals.css';
 
