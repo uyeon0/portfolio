@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { token } from 'styled-system/tokens';
 import { meta } from '@/content/site';
+import { token } from 'styled-system/tokens';
 import './globals.css';
 
 export const metadata: Metadata = {
