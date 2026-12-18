@@ -2,10 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import BrowserWindowNewTab from '@/components/BrowserWindowNewTab';
 import { projects } from '@/content/projects';
 import { meta } from '@/content/site';
 import { css, cx } from 'styled-system/css';
+import { token } from 'styled-system/tokens';
 
 type Props = { slug: string; mode: 'modal' | 'page'; details: Record<string, ReactNode> };
 
@@ -14,25 +16,71 @@ const NEW = 'new-';
 const findProject = (id: string) => projects.find((p) => p.slug === id);
 const pathOf = (id: string) => (findProject(id) ? `/projects/${id}` : '/projects');
 
+const coverOf = (slug: string) => document.querySelector<HTMLElement>(`[data-cover="${slug}"]`);
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ms = (value: string) => parseFloat(value) * 1000;
+const motion = {
+  open: { duration: ms(token('durations.slow')), easing: token('easings.out') },
+  close: { duration: ms(token('durations.normal')), easing: token('easings.out') },
+};
+
+function morph(win: HTMLDialogElement, cover: HTMLElement, direction: 'open' | 'close') {
+  const from = cover.getBoundingClientRect();
+  const to = win.getBoundingClientRect();
+  const frames: Keyframe[] = [
+    {
+      transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+      opacity: 0,
+    },
+    // 카드 근처에서만 투명해서 카드 커버와 창이 서로 겹치며 바뀐다.
+    { opacity: 1, offset: 0.3 },
+    { transform: 'none' },
+  ];
+  const backdrop: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
+  const options: KeyframeAnimationOptions =
+    direction === 'open' ? motion.open : { ...motion.close, direction: 'reverse', fill: 'forwards' };
+  win.animate(backdrop, { ...options, pseudoElement: '::backdrop' });
+  return win.animate(frames, options);
+}
+
 export default function BrowserWindow({ slug, mode, details }: Props) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const newTabCount = useRef(0);
+  const closing = useRef(false);
   const [maximized, setMaximized] = useState(false);
   const [tabs, setTabs] = useState([slug]);
   const [current, setCurrent] = useState(slug);
   const currentProject = findProject(current);
 
   useEffect(() => {
-    dialog.current?.showModal();
-    dialog.current?.focus();
-  }, []);
+    const win = dialog.current;
+    if (!win) return;
+    win.showModal();
+    win.focus();
+    // 뒤 바탕 흐림은 창이 자리를 잡은 뒤에 켠다.
+    const settle = () => (win.dataset.settled = '');
+    const cover = coverOf(slug);
+    if (mode === 'modal' && cover && !reducedMotion()) morph(win, cover, 'open').onfinish = settle;
+    else settle();
+    return () => win.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  }, [mode, slug]);
 
   useEffect(() => {
     document.title = currentProject ? `${currentProject.name} · ${meta.title}` : `Projects · ${meta.title}`;
   }, [currentProject]);
 
-  const close = () => (mode === 'modal' ? router.back() : router.push('/projects'));
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    const leave = () => (mode === 'modal' ? router.back() : router.push('/projects'));
+    const win = dialog.current;
+    const cover = coverOf(current);
+    if (!win || !cover || reducedMotion()) return leave();
+    delete win.dataset.settled;
+    flushSync(() => setMaximized(false));
+    morph(win, cover, 'close').finished.then(leave);
+  };
 
   const handleCancel = (e: SyntheticEvent<HTMLDialogElement>) => {
     e.preventDefault();
@@ -162,9 +210,11 @@ const windowBox = css({
   overflow: 'hidden',
   bg: 'white',
   color: 'ink',
-  boxShadow: 'float',
+  boxShadow: 'window',
+  transformOrigin: 'top left',
   outline: 'none',
-  _backdrop: { bg: 'ink/40' },
+  _backdrop: { bg: 'ink/18' },
+  '&[data-settled]': { _backdrop: { backdropFilter: 'auto', backdropBlur: 'sm' } },
   '&[data-maximized]': { inset: '0', maxW: 'none', rounded: '0' },
 });
 const tabBar = css({ display: 'flex', alignItems: 'flex-end', gap: '16', h: 'browser.bar', px: '16', bg: 'paper' });
@@ -177,8 +227,8 @@ const light = css({
   cursor: 'pointer',
   _disabled: { cursor: 'default' },
 });
-const closeLight = css({ bg: 'light.close' });
-const zoomLight = css({ bg: 'light.zoom' });
+const closeLight = css({ 'dialog:hover &': { bg: 'light.close' }, _focusVisible: { bg: 'light.close' } });
+const zoomLight = css({ 'dialog:hover &': { bg: 'light.zoom' }, _focusVisible: { bg: 'light.zoom' } });
 const tabList = css({ display: 'flex', gap: 'browser.gap', minW: '0' });
 const tab = css({
   display: 'flex',

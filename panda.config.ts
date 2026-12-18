@@ -104,6 +104,7 @@ export default defineConfig({
       shadows: {
         line: { value: '0 0 0 0.5px rgba(29, 51, 70, 0.15)' }, // 테두리 대신 얇은 선
         float: { value: '0 20px 40px -30px rgba(29, 51, 70, 0.4)' }, // 카드·창 아래 옅은 그림자
+        window: { value: '0 40px 90px -30px rgba(34, 34, 34, 0.5), 0 0 0 0.5px rgba(34, 34, 34, 0.25)' },
       },
       sizes: {
         text: { value: '560px' }, // 글 기둥
@@ -134,8 +135,13 @@ export default defineConfig({
       durations: {
         fast: { value: '0.15s' }, // 마우스를 올리는 것처럼 작은 반응
         normal: { value: '0.3s' }, // 화면 일부가 바뀌는 것
+        slow: { value: '0.42s' },
+      },
+      easings: {
+        out: { value: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
       },
       blurs: {
+        sm: { value: '2px' },
         md: { value: '10px' }, // 스크롤했을 때 메뉴 배경
       },
     },

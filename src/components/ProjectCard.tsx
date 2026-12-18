@@ -8,7 +8,7 @@ type Props = { project: Project; withYear?: boolean };
 export default function ProjectCard({ project, withYear = false }: Props) {
   return (
     <Link href={`/projects/${project.slug}`} scroll={false} className={card}>
-      <div className={frame} style={{ backgroundColor: project.color }}>
+      <div data-cover={project.slug} className={frame} style={{ backgroundColor: project.color }}>
         <Image
           src={project.cover}
           alt={`${project.name} 대표 화면`}
