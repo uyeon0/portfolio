@@ -35,7 +35,7 @@ const tile = css({
   _hover: { bg: 'paper' },
 });
 const thumb = css({ display: 'block', rounded: 'sm', overflow: 'hidden' });
-const thumbImage = css({ display: 'block', w: 'full', h: 'auto' });
+const thumbImage = css({ display: 'block', w: 'full', h: 'auto', aspectRatio: 'cover', objectFit: 'cover' });
 const name = css({
   display: 'block',
   mt: '8',

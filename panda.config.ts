@@ -86,6 +86,9 @@ export default defineConfig({
         // 브라우저 창 모양: 탭 사이 틈
         browser: { gap: { value: '2px' } },
       },
+      aspectRatios: {
+        cover: { value: '16 / 10' },
+      },
       radii: {
         0: { value: '0' },
         sm: { value: '8px' }, // 작은 모서리

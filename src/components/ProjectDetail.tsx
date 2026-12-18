@@ -67,8 +67,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
 const container = css({ containerType: 'inline-size' });
 const edge = 'calc((100cqw - min(token(sizes.text), 100cqw)) / 2 + token(spacing.24))';
 const detail = css({ w: 'full', maxW: 'text', mx: 'auto', px: '24', pb: '80', wordBreak: 'keep-all' });
-const cover = css({ mx: '-24', roundedBottom: 'md', overflow: 'hidden' });
-const coverImage = css({ display: 'block', w: 'full', h: 'auto' });
+const cover = css({ mt: '24', rounded: 'md', overflow: 'hidden' });
+const coverImage = css({ display: 'block', w: 'full', h: 'auto', aspectRatio: 'cover', objectFit: 'cover' });
 const name = css({ mt: '40', fontSize: 'xl', fontWeight: 'bold', lineHeight: 'tight', letterSpacing: 'tight' });
 const summary = css({ mt: '8', fontSize: 'lg', lineHeight: 'relaxed', color: 'muted' });
 const meta = css({

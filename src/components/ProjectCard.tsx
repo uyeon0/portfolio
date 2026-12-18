@@ -25,6 +25,6 @@ export default function ProjectCard({ project, withYear = false }: Props) {
 
 const card = css({ display: 'block', textDecorationLine: 'none' });
 const frame = css({ rounded: 'md', overflow: 'hidden' });
-const image = css({ display: 'block', w: 'full', h: 'auto' });
+const image = css({ display: 'block', w: 'full', h: 'auto', aspectRatio: 'cover', objectFit: 'cover' });
 const name = css({ mt: '16', fontSize: 'md', fontWeight: 'semibold' });
 const year = css({ mt: '4', fontSize: 'sm', color: 'muted' });
