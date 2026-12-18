@@ -57,7 +57,7 @@ const links = css({
   justifyContent: 'flex-end',
   gap: '16',
   w: 'full',
-  maxW: 'text',
+  maxW: 'grid',
   mx: 'auto',
   px: '24',
   fontSize: 'sm',

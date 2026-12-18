@@ -30,7 +30,7 @@ const footer = css({
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: '8',
-  maxW: 'text',
+  maxW: 'grid',
   mx: 'auto',
   px: '24',
   pb: '40',
