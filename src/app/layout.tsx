@@ -6,7 +6,7 @@ import { token } from 'styled-system/tokens';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: meta.title,
+  title: { default: meta.title, template: `%s · ${meta.title}` },
   description: meta.description,
 };
 
@@ -14,7 +14,9 @@ export const viewport: Viewport = {
   themeColor: token('colors.paper'),
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+type Props = Readonly<{ children: React.ReactNode; modal: React.ReactNode }>;
+
+export default function RootLayout({ children, modal }: Props) {
   return (
     <html lang="ko">
       <head>
@@ -27,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         {children}
         <Footer />
+        {modal}
       </body>
     </html>
   );
