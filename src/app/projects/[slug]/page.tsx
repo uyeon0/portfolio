@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import BrowserWindow from '@/components/BrowserWindow';
 import ProjectDetail from '@/components/ProjectDetail';
+import ProjectList from '@/components/ProjectList';
 import { projects } from '@/content/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,8 +23,11 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
   return (
-    <BrowserWindow project={project} mode="page">
-      <ProjectDetail project={project} />
-    </BrowserWindow>
+    <>
+      <ProjectList />
+      <BrowserWindow project={project} mode="page">
+        <ProjectDetail project={project} />
+      </BrowserWindow>
+    </>
   );
 }
