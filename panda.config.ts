@@ -39,6 +39,8 @@ export default defineConfig({
       colors: {
         // 흐린 글자
         muted: { value: 'color-mix(in srgb, {colors.ink} 70%, transparent)' },
+        // 스크롤바 막대
+        scrollbar: { value: 'color-mix(in srgb, {colors.ink} 20%, transparent)' },
       },
     },
     breakpoints: { md: '720px' },
@@ -107,6 +109,8 @@ export default defineConfig({
         text: { value: '560px' }, // 글 기둥
         grid: { value: '820px' }, // 작업 그리드
         window: { value: '1040px' }, // 작업 창
+        shot: { value: '320px' }, // 창 안 Screens 이미지 높이
+        scrollbar: { value: '6px' }, // 가로 스크롤바 굵기
         full: { value: '100%' },
         screen: { value: '100svh' }, // 휴대폰 주소창까지 고려한 화면 높이
         0: { value: '0' },

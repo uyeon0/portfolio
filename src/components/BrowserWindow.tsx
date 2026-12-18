@@ -1,14 +1,14 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { type MouseEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from 'react';
 import type { Project } from '@/content/projects';
 import { meta } from '@/content/site';
 import { css, cx } from 'styled-system/css';
 
-type Props = { project: Project; mode: 'modal' | 'page' };
+type Props = { project: Project; mode: 'modal' | 'page'; children: ReactNode };
 
-export default function BrowserWindow({ project, mode }: Props) {
+export default function BrowserWindow({ project, mode, children }: Props) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const [maximized, setMaximized] = useState(false);
@@ -68,9 +68,7 @@ export default function BrowserWindow({ project, mode }: Props) {
           {meta.host}/projects/{project.slug}
         </p>
       </div>
-      <div className={page}>
-        <h1 className={name}>{project.name}</h1>
-      </div>
+      <div className={page}>{children}</div>
     </dialog>
   );
 }
@@ -136,5 +134,10 @@ const address = css({
   overflow: 'hidden',
   whiteSpace: 'nowrap',
 });
-const page = css({ flex: '1', overflowY: 'auto', px: '24', py: '40', textAlign: 'center' });
-const name = css({ fontSize: 'xl', fontWeight: 'bold' });
+const page = css({
+  flex: '1',
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
+  scrollbarWidth: 'thin',
+  scrollbarColor: '[token(colors.scrollbar) transparent]',
+});
