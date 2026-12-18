@@ -1,5 +1,6 @@
 'use client';
 
+import { ChevronLeft, ChevronRight, Circle, Maximize2, Minimize2, Minus, Plus, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -129,15 +130,25 @@ export default function BrowserWindow({ slug, mode, details }: Props) {
       onClick={handleBackdropClick}
     >
       <div className={tabBar}>
-        <div className={lights}>
-          <button type="button" aria-label="창 닫기" className={cx(light, closeLight)} onClick={close} />
-          <button type="button" aria-label="최소화" className={light} disabled />
+        <div className={cx(lights, 'group')}>
+          <button type="button" aria-label="창 닫기" className={cx(light, closeLight)} onClick={close}>
+            <X size={8} strokeWidth={3} className={lightIcon} aria-hidden />
+          </button>
+          <button type="button" aria-label="최소화" className={light} disabled>
+            <Minus size={8} strokeWidth={3} className={lightIcon} aria-hidden />
+          </button>
           <button
             type="button"
             aria-label={maximized ? '원래 크기로' : '화면 가득'}
             className={cx(light, zoomLight)}
             onClick={toggleMaximized}
-          />
+          >
+            {maximized ? (
+              <Minimize2 size={8} strokeWidth={3} className={lightIcon} aria-hidden />
+            ) : (
+              <Maximize2 size={8} strokeWidth={3} className={lightIcon} aria-hidden />
+            )}
+          </button>
         </div>
         <div className={tabArea}>
           <div role="tablist" className={tabList}>
@@ -152,7 +163,15 @@ export default function BrowserWindow({ slug, mode, details }: Props) {
                     className={tabButton}
                     onClick={() => show(id)}
                   >
-                    {p && <span className={tabIcon} style={{ backgroundColor: p.color }} />}
+                    {p && (
+                      <Circle
+                        className={tabIcon}
+                        style={{ color: p.color }}
+                        fill="currentColor"
+                        strokeWidth={0}
+                        aria-hidden
+                      />
+                    )}
                     <span className={tabName}>{p?.name ?? '새 탭'}</span>
                   </button>
                   <button
@@ -161,27 +180,23 @@ export default function BrowserWindow({ slug, mode, details }: Props) {
                     className={tabClose}
                     onClick={() => closeTab(id)}
                   >
-                    <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
-                      <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                    </svg>
+                    <X size={12} strokeWidth={1.5} aria-hidden />
                   </button>
                 </div>
               );
             })}
           </div>
           <button type="button" aria-label="새 탭" className={newTabButton} onClick={openNewTab}>
-            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-              <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-            </svg>
+            <Plus size={16} strokeWidth={1.5} aria-hidden />
           </button>
         </div>
       </div>
       <div className={addressBar}>
         <button type="button" aria-label="뒤로" className={navButton} disabled>
-          ‹
+          <ChevronLeft size={16} strokeWidth={1.5} aria-hidden />
         </button>
         <button type="button" aria-label="앞으로" className={navButton} disabled>
-          ›
+          <ChevronRight size={16} strokeWidth={1.5} aria-hidden />
         </button>
         <p className={address}>
           {meta.host}
@@ -222,6 +237,8 @@ const windowBox = css({
 const tabBar = css({ display: 'flex', alignItems: 'flex-end', gap: '16', h: 'browser.bar', px: '16', bg: 'paper' });
 const lights = css({ display: 'flex', flexShrink: '0', alignItems: 'center', gap: '8', h: 'browser.tab' });
 const light = css({
+  display: 'grid',
+  placeItems: 'center',
   w: 'browser.light',
   h: 'browser.light',
   rounded: 'full',
@@ -229,6 +246,7 @@ const light = css({
   cursor: 'pointer',
   _disabled: { cursor: 'default' },
 });
+const lightIcon = css({ color: 'ink/60', opacity: '0', _groupHover: { opacity: '1' } });
 const closeLight = css({ 'dialog:hover &': { bg: 'light.close' }, _focusVisible: { bg: 'light.close' } });
 const zoomLight = css({ 'dialog:hover &': { bg: 'light.zoom' }, _focusVisible: { bg: 'light.zoom' } });
 const tabArea = css({ display: 'flex', alignItems: 'flex-end', gap: '4', minW: '0' });
@@ -258,7 +276,7 @@ const tabButton = css({
   pr: '4',
   cursor: 'pointer',
 });
-const tabIcon = css({ flexShrink: '0', w: 'browser.icon', h: 'browser.icon', rounded: 'full' });
+const tabIcon = css({ flexShrink: '0', w: 'browser.icon', h: 'browser.icon' });
 const tabName = css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' });
 const tabClose = css({
   flexShrink: '0',
@@ -283,7 +301,13 @@ const newTabButton = css({
   _hover: { bg: 'white/50' },
 });
 const addressBar = css({ display: 'flex', alignItems: 'center', gap: '4', h: 'browser.bar', px: '8' });
-const navButton = css({ w: 'browser.button', h: 'browser.button', fontSize: 'lg', color: 'ink/35' });
+const navButton = css({
+  display: 'grid',
+  placeItems: 'center',
+  w: 'browser.button',
+  h: 'browser.button',
+  color: 'ink/35',
+});
 const address = css({
   flex: '1',
   display: 'flex',
