@@ -139,40 +139,42 @@ export default function BrowserWindow({ slug, mode, details }: Props) {
             onClick={toggleMaximized}
           />
         </div>
-        <div role="tablist" className={tabList}>
-          {tabs.map((id) => {
-            const p = findProject(id);
-            return (
-              <div key={id} data-current={id === current || undefined} className={tab}>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={id === current}
-                  className={tabButton}
-                  onClick={() => show(id)}
-                >
-                  {p && <span className={tabIcon} style={{ backgroundColor: p.color }} />}
-                  <span className={tabName}>{p?.name ?? '새 탭'}</span>
-                </button>
-                <button
-                  type="button"
-                  aria-label={`${p?.name ?? '새 탭'} 탭 닫기`}
-                  className={tabClose}
-                  onClick={() => closeTab(id)}
-                >
-                  <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
-                    <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                  </svg>
-                </button>
-              </div>
-            );
-          })}
+        <div className={tabArea}>
+          <div role="tablist" className={tabList}>
+            {tabs.map((id) => {
+              const p = findProject(id);
+              return (
+                <div key={id} data-current={id === current || undefined} className={tab}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={id === current}
+                    className={tabButton}
+                    onClick={() => show(id)}
+                  >
+                    {p && <span className={tabIcon} style={{ backgroundColor: p.color }} />}
+                    <span className={tabName}>{p?.name ?? '새 탭'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`${p?.name ?? '새 탭'} 탭 닫기`}
+                    className={tabClose}
+                    onClick={() => closeTab(id)}
+                  >
+                    <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+                      <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <button type="button" aria-label="새 탭" className={newTabButton} onClick={openNewTab}>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            </svg>
+          </button>
         </div>
-        <button type="button" aria-label="새 탭" className={newTabButton} onClick={openNewTab}>
-          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-            <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          </svg>
-        </button>
       </div>
       <div className={addressBar}>
         <button type="button" aria-label="뒤로" className={navButton} disabled>
@@ -229,12 +231,14 @@ const light = css({
 });
 const closeLight = css({ 'dialog:hover &': { bg: 'light.close' }, _focusVisible: { bg: 'light.close' } });
 const zoomLight = css({ 'dialog:hover &': { bg: 'light.zoom' }, _focusVisible: { bg: 'light.zoom' } });
+const tabArea = css({ display: 'flex', alignItems: 'flex-end', gap: '4', minW: '0' });
 const tabList = css({ display: 'flex', gap: 'browser.gap', minW: '0' });
 const tab = css({
   display: 'flex',
+  flexShrink: '1',
   alignItems: 'center',
   minW: '0',
-  maxW: { base: 'browser.tabMaxSm', md: 'browser.tabMax' },
+  w: { base: 'browser.tabMaxSm', md: 'browser.tabMax' },
   h: 'browser.tab',
   pr: '8',
   roundedTop: 'sm',
@@ -244,12 +248,13 @@ const tab = css({
   '&[data-current]': { bg: 'white', color: 'ink' },
 });
 const tabButton = css({
+  flex: '1',
   display: 'flex',
   alignItems: 'center',
   gap: '8',
   minW: '0',
   h: 'full',
-  pl: '16',
+  pl: '8',
   pr: '4',
   cursor: 'pointer',
 });
