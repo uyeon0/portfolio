@@ -20,8 +20,15 @@
 src/
   app/          라우트, 전역 CSS
   components/   컴포넌트
-  content/      사이트 내용(site.ts, projects.ts)
+  content/      사이트 내용
 ```
+
+## 컴포넌트와 스타일
+
+- 홈의 섹션은 `src/components/`에 섹션 제목과 같은 이름으로 둔다(`Intro`, `About`, `Projects` 등).
+- 사이트 내용은 `src/content/`에 주제별 파일로 나눈다.
+- 스타일은 Panda `css()`로 쓰고, 모두 파일 아래에 요소 이름의 상수로 둔다.
+- import 순서는 외부 패키지, `@/`, `styled-system/` 순이다. lint가 강제한다.
 
 ## 커밋
 
