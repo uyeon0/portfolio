@@ -3,7 +3,7 @@ import ProjectGrid from '@/components/ProjectGrid';
 import { projects } from '@/content/projects';
 import { css } from 'styled-system/css';
 
-export default function ProjectList() {
+export default function ProjectListPage() {
   return (
     <main className={page}>
       <h1 className={heading}>Projects</h1>

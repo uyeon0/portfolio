@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import ProjectList from '@/components/ProjectList';
+import ProjectListPage from '@/components/ProjectListPage';
 import ProjectWindow from '@/components/ProjectWindow';
 import { projects } from '@/content/projects';
 
@@ -23,7 +23,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
   return (
     <>
-      <ProjectList />
+      <ProjectListPage />
       <ProjectWindow project={project} mode="page" />
     </>
   );
