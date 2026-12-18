@@ -2,7 +2,9 @@ import Image from 'next/image';
 import type { Project } from '@/content/projects';
 import { css } from 'styled-system/css';
 
-export default function ProjectCard({ project }: { project: Project }) {
+type Props = { project: Project; withYear?: boolean };
+
+export default function ProjectCard({ project, withYear = false }: Props) {
   return (
     <div>
       <div className={frame} style={{ backgroundColor: project.color }}>
@@ -15,6 +17,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         />
       </div>
       <h3 className={name}>{project.name}</h3>
+      {withYear && <p className={year}>{project.year}</p>}
     </div>
   );
 }
@@ -22,3 +25,4 @@ export default function ProjectCard({ project }: { project: Project }) {
 const frame = css({ rounded: 'md', overflow: 'hidden' });
 const image = css({ display: 'block', w: 'full', h: 'auto' });
 const name = css({ mt: '16', fontSize: 'md', fontWeight: 'semibold' });
+const year = css({ mt: '4', fontSize: 'sm', color: 'muted' });
