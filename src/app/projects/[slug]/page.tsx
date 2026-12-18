@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import BrowserWindow from '@/components/BrowserWindow';
-import ProjectDetail from '@/components/ProjectDetail';
 import ProjectList from '@/components/ProjectList';
+import ProjectWindow from '@/components/ProjectWindow';
 import { projects } from '@/content/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,9 +24,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <ProjectList />
-      <BrowserWindow project={project} mode="page">
-        <ProjectDetail project={project} />
-      </BrowserWindow>
+      <ProjectWindow project={project} mode="page" />
     </>
   );
 }

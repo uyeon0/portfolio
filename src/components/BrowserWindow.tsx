@@ -2,21 +2,35 @@
 
 import { useRouter } from 'next/navigation';
 import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from 'react';
-import type { Project } from '@/content/projects';
+import BrowserWindowNewTab from '@/components/BrowserWindowNewTab';
+import { projects } from '@/content/projects';
 import { meta } from '@/content/site';
 import { css, cx } from 'styled-system/css';
 
-type Props = { project: Project; mode: 'modal' | 'page'; children: ReactNode };
+type Props = { slug: string; mode: 'modal' | 'page'; details: Record<string, ReactNode> };
 
-export default function BrowserWindow({ project, mode, children }: Props) {
+// 탭 id는 프로젝트 slug이거나, 새 탭이면 'new-1' 같은 값이다.
+const NEW = 'new-';
+const findProject = (id: string) => projects.find((p) => p.slug === id);
+const pathOf = (id: string) => (findProject(id) ? `/projects/${id}` : '/projects');
+
+export default function BrowserWindow({ slug, mode, details }: Props) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
+  const newTabCount = useRef(0);
   const [maximized, setMaximized] = useState(false);
+  const [tabs, setTabs] = useState([slug]);
+  const [current, setCurrent] = useState(slug);
+  const currentProject = findProject(current);
 
   useEffect(() => {
     dialog.current?.showModal();
     dialog.current?.focus();
   }, []);
+
+  useEffect(() => {
+    document.title = currentProject ? `${currentProject.name} · ${meta.title}` : `Projects · ${meta.title}`;
+  }, [currentProject]);
 
   const close = () => (mode === 'modal' ? router.back() : router.push('/projects'));
 
@@ -31,10 +45,35 @@ export default function BrowserWindow({ project, mode, children }: Props) {
 
   const toggleMaximized = () => setMaximized((m) => !m);
 
+  // 탭을 바꿔도 뒤로 가기 기록은 쌓지 않고 주소만 바꾼다.
+  const show = (id: string) => {
+    setCurrent(id);
+    window.history.replaceState(null, '', pathOf(id));
+  };
+
+  const openNewTab = () => {
+    const id = `${NEW}${++newTabCount.current}`;
+    setTabs((t) => [...t, id]);
+    show(id);
+  };
+
+  const closeTab = (id: string) => {
+    const rest = tabs.filter((t) => t !== id);
+    if (rest.length === 0) return close();
+    setTabs(rest);
+    if (id === current) show(rest[Math.max(0, tabs.indexOf(id) - 1)]);
+  };
+
+  // 새 탭에서 고른 프로젝트가 이미 열려 있으면 그 탭으로 가고, 아니면 새 탭이 그 프로젝트가 된다.
+  const pick = (picked: string) => {
+    setTabs((t) => (t.includes(picked) ? t.filter((x) => x !== current) : t.map((x) => (x === current ? picked : x))));
+    show(picked);
+  };
+
   return (
     <dialog
       ref={dialog}
-      aria-label={project.name}
+      aria-label={currentProject?.name ?? '새 탭'}
       tabIndex={-1}
       data-maximized={maximized || undefined}
       className={windowBox}
@@ -52,10 +91,40 @@ export default function BrowserWindow({ project, mode, children }: Props) {
             onClick={toggleMaximized}
           />
         </div>
-        <div className={tab}>
-          <span className={tabIcon} style={{ backgroundColor: project.color }} />
-          <span className={tabName}>{project.name}</span>
+        <div role="tablist" className={tabList}>
+          {tabs.map((id) => {
+            const p = findProject(id);
+            return (
+              <div key={id} data-current={id === current || undefined} className={tab}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={id === current}
+                  className={tabButton}
+                  onClick={() => show(id)}
+                >
+                  {p && <span className={tabIcon} style={{ backgroundColor: p.color }} />}
+                  <span className={tabName}>{p?.name ?? '새 탭'}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${p?.name ?? '새 탭'} 탭 닫기`}
+                  className={tabClose}
+                  onClick={() => closeTab(id)}
+                >
+                  <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+                    <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
+            );
+          })}
         </div>
+        <button type="button" aria-label="새 탭" className={newTabButton} onClick={openNewTab}>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
       <div className={addressBar}>
         <button type="button" aria-label="뒤로" className={navButton} disabled>
@@ -65,10 +134,15 @@ export default function BrowserWindow({ project, mode, children }: Props) {
           ›
         </button>
         <p className={address}>
-          {meta.host}/projects/{project.slug}
+          {meta.host}
+          {pathOf(current)}
         </p>
       </div>
-      <div className={page}>{children}</div>
+      {tabs.map((id) => (
+        <div key={id} role="tabpanel" hidden={id !== current} className={page}>
+          {findProject(id) ? details[id] : <BrowserWindowNewTab onPick={pick} />}
+        </div>
+      ))}
     </dialog>
   );
 }
@@ -94,7 +168,7 @@ const windowBox = css({
   '&[data-maximized]': { inset: '0', maxW: 'none', rounded: '0' },
 });
 const tabBar = css({ display: 'flex', alignItems: 'flex-end', gap: '16', h: 'browser.bar', px: '16', bg: 'paper' });
-const lights = css({ display: 'flex', gap: '8', alignSelf: 'center' });
+const lights = css({ display: 'flex', flexShrink: '0', alignItems: 'center', gap: '8', h: 'browser.tab' });
 const light = css({
   w: 'browser.light',
   h: 'browser.light',
@@ -105,20 +179,54 @@ const light = css({
 });
 const closeLight = css({ bg: 'light.close' });
 const zoomLight = css({ bg: 'light.zoom' });
+const tabList = css({ display: 'flex', gap: 'browser.gap', minW: '0' });
 const tab = css({
+  display: 'flex',
+  alignItems: 'center',
+  minW: '0',
+  maxW: { base: 'browser.tabMaxSm', md: 'browser.tabMax' },
+  h: 'browser.tab',
+  pr: '8',
+  roundedTop: 'sm',
+  fontSize: 'sm',
+  color: 'muted',
+  _hover: { bg: 'white/50' },
+  '&[data-current]': { bg: 'white', color: 'ink' },
+});
+const tabButton = css({
   display: 'flex',
   alignItems: 'center',
   gap: '8',
   minW: '0',
-  maxW: { base: 'browser.tabMaxSm', md: 'browser.tabMax' },
-  h: 'browser.tab',
-  px: '16',
-  roundedTop: 'sm',
-  bg: 'white',
-  fontSize: 'sm',
+  h: 'full',
+  pl: '16',
+  pr: '4',
+  cursor: 'pointer',
 });
 const tabIcon = css({ flexShrink: '0', w: 'browser.icon', h: 'browser.icon', rounded: 'full' });
 const tabName = css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' });
+const tabClose = css({
+  flexShrink: '0',
+  display: 'grid',
+  placeItems: 'center',
+  w: 'browser.close',
+  h: 'browser.close',
+  rounded: 'full',
+  color: 'muted',
+  cursor: 'pointer',
+  _hover: { bg: 'ink/10' },
+});
+const newTabButton = css({
+  flexShrink: '0',
+  display: 'grid',
+  placeItems: 'center',
+  w: 'browser.tab',
+  h: 'browser.tab',
+  rounded: 'full',
+  color: 'muted',
+  cursor: 'pointer',
+  _hover: { bg: 'white/50' },
+});
 const addressBar = css({ display: 'flex', alignItems: 'center', gap: '4', h: 'browser.bar', px: '8' });
 const navButton = css({ w: 'browser.button', h: 'browser.button', fontSize: 'lg', color: 'ink/35' });
 const address = css({
