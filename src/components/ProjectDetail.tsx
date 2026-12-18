@@ -19,9 +19,9 @@ export default function ProjectDetail({ project }: { project: Project }) {
         <p className={summary}>{project.summary}</p>
         <dl className={meta}>
           {project.meta.map((m) => (
-            <div key={m.label}>
+            <div key={m.label} className={metaRow}>
               <dt className={metaLabel}>{m.label}</dt>
-              <dd className={metaValue}>{m.value}</dd>
+              <dd>{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -73,16 +73,15 @@ const name = css({ mt: '40', fontSize: 'xl', fontWeight: 'bold', lineHeight: 'ti
 const summary = css({ mt: '8', fontSize: 'lg', lineHeight: 'relaxed', color: 'muted' });
 const meta = css({
   display: 'grid',
-  gridTemplateColumns: { base: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
-  gap: '16',
+  gap: '8',
   mt: '24',
   py: '16',
   borderYWidth: '1px',
   borderColor: 'ink/10',
   fontSize: 'sm',
 });
+const metaRow = css({ display: 'grid', gridTemplateColumns: '[token(spacing.64) 1fr]', alignItems: 'baseline' });
 const metaLabel = css({ color: 'muted' });
-const metaValue = css({ mt: '4' });
 const heading = css({
   mt: '64',
   mb: '16',
