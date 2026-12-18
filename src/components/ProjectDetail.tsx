@@ -25,6 +25,15 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </div>
           ))}
         </dl>
+        <ul className={links}>
+          {project.links.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noreferrer">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
         <h2 className={heading}>Screens</h2>
         <ul className={screens}>
           {project.screens.map((s, i) => (
@@ -49,15 +58,6 @@ export default function ProjectDetail({ project }: { project: Project }) {
           ))}
         </ul>
         <p className={outro}>{project.outro}</p>
-        <ul className={links}>
-          {project.links.map((l) => (
-            <li key={l.label}>
-              <a href={l.href} target="_blank" rel="noreferrer">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
       </article>
     </div>
   );
@@ -116,4 +116,4 @@ const notes = css({ display: 'grid', gap: '24' });
 const did = css({ fontSize: 'lg', fontWeight: 'semibold', lineHeight: 'tight' });
 const result = css({ mt: '4', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
 const outro = css({ mt: '40', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
-const links = css({ display: 'flex', gap: '16', mt: '40', fontSize: 'md' });
+const links = css({ display: 'flex', gap: '16', mt: '24', fontSize: 'md' });
