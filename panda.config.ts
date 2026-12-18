@@ -110,7 +110,7 @@ export default defineConfig({
         window: { value: '0 40px 90px -30px rgba(34, 34, 34, 0.5), 0 0 0 0.5px rgba(34, 34, 34, 0.25)' },
       },
       sizes: {
-        text: { value: '560px' }, // 글 기둥
+        text: { value: '560px' }, // 본문 폭
         grid: { value: '820px' }, // 작업 그리드
         window: { value: '1040px' }, // 작업 창
         shot: { value: '320px' }, // 창 안 Screens 이미지 높이
