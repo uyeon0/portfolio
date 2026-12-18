@@ -1,4 +1,5 @@
 import About from '@/components/About';
+import Career from '@/components/Career';
 import Intro from '@/components/Intro';
 import { css } from 'styled-system/css';
 
@@ -7,6 +8,7 @@ export default function Home() {
     <main className={page}>
       <Intro />
       <About />
+      <Career />
     </main>
   );
 }
