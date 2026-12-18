@@ -326,5 +326,6 @@ const page = css({
   overflowY: 'auto',
   overscrollBehavior: 'contain',
   scrollbarWidth: 'thin',
+  // 막대 색과 홈 색을 한 값에 같이 적는 속성이라 토큰 하나로 쓸 수 없다.
   scrollbarColor: '[token(colors.scrollbar) transparent]',
 });

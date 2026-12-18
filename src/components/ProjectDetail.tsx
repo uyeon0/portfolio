@@ -80,6 +80,7 @@ const meta = css({
   borderColor: 'ink/10',
   fontSize: 'sm',
 });
+// 이름 칸은 64로 고정하고 값 칸이 나머지를 채운다. 칸 나누기는 토큰으로 쓸 수 없다.
 const metaRow = css({ display: 'grid', gridTemplateColumns: '[token(spacing.64) 1fr]', alignItems: 'baseline' });
 const metaLabel = css({ color: 'muted' });
 const heading = css({
@@ -106,6 +107,7 @@ const screens = css({
   '&::-webkit-scrollbar-thumb': { rounded: 'full', bg: 'scrollbar' },
   '@supports not selector(::-webkit-scrollbar)': {
     scrollbarWidth: 'thin',
+    // 막대 색과 홈 색을 한 값에 같이 적는 속성이라 토큰 하나로 쓸 수 없다.
     scrollbarColor: '[token(colors.scrollbar) transparent]',
   },
   scrollPaddingInlineStart: `[${edge}]`,
