@@ -7,6 +7,10 @@ import exampleBScreen1 from './images/example-b-screen-1.webp';
 import exampleBScreen2 from './images/example-b-screen-2.webp';
 import exampleBScreen3 from './images/example-b-screen-3.webp';
 import exampleB from './images/example-b.webp';
+import moddoScreen1 from './images/moddo-screen-1.webp';
+import moddoScreen2 from './images/moddo-screen-2.webp';
+import moddoScreen3 from './images/moddo-screen-3.webp';
+import moddoScreen4 from './images/moddo-screen-4.webp';
 import exampleCScreen1 from './images/example-c-screen-1.webp';
 import exampleCScreen2 from './images/example-c-screen-2.webp';
 import exampleCScreen3 from './images/example-c-screen-3.webp';
@@ -43,7 +47,7 @@ const list: Project[] = [
       { label: '역할', value: '프론트엔드' },
       { label: '형태', value: '모바일 웹' },
     ],
-    screens: [exampleAScreen1, exampleAScreen2, exampleAScreen3],
+    screens: [moddoScreen1, moddoScreen2, moddoScreen3, moddoScreen4],
     notes: [
       {
         did: '지출 입력과 모임 생성 흐름의 단계를 URL에 담는 구조로 통일했습니다.',
