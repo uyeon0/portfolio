@@ -1,7 +1,4 @@
 import type { StaticImageData } from 'next/image';
-import exampleAScreen1 from './images/example-a-screen-1.webp';
-import exampleAScreen2 from './images/example-a-screen-2.webp';
-import exampleAScreen3 from './images/example-a-screen-3.webp';
 import exampleB from './images/example-b.webp';
 import githruCover from './images/githru-cover.webp';
 import githruScreen1 from './images/githru-screen-1.webp';
@@ -9,6 +6,10 @@ import githruScreen2 from './images/githru-screen-2.webp';
 import githruScreen3 from './images/githru-screen-3.webp';
 import moddoCover from './images/moddo-cover.webp';
 import peerCover from './images/peer-cover.webp';
+import peerScreen1 from './images/peer-screen-1.webp';
+import peerScreen2 from './images/peer-screen-2.webp';
+import peerScreen3 from './images/peer-screen-3.webp';
+import peerScreen4 from './images/peer-screen-4.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
 import pluginsScreen2 from './images/yoouyeon-plugins-screen-2.webp';
@@ -182,7 +183,7 @@ const list: Project[] = [
       { label: '역할', value: '프론트엔드' },
       { label: '형태', value: '웹 서비스' },
     ],
-    screens: [exampleAScreen1, exampleAScreen2, exampleAScreen3],
+    screens: [peerScreen1, peerScreen2, peerScreen3, peerScreen4],
     notes: [
       {
         did: '이전 메시지를 불러와도 보던 위치가 유지되는 무한 스크롤 훅을 만들었습니다.',
