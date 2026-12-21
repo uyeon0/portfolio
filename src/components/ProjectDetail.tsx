@@ -11,7 +11,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             src={project.cover}
             alt={`${project.name} 대표 화면`}
             placeholder="blur"
-            sizes="(min-width: 720px) 560px, 100vw"
+            unoptimized
             className={coverImage}
           />
         </div>

@@ -22,6 +22,7 @@ export type Project = {
   name: string;
   year: number;
   color: string;
+  // 1344×840 무손실 webp. Next가 다시 압축하면 색 글자 가장자리가 번져서, 커버를 그리는 곳에서는 unoptimized로 원본을 보낸다.
   cover: StaticImageData;
   featured: boolean;
   summary: string;
