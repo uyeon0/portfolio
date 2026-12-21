@@ -3,12 +3,12 @@ import exampleAScreen1 from './images/example-a-screen-1.webp';
 import exampleAScreen2 from './images/example-a-screen-2.webp';
 import exampleAScreen3 from './images/example-a-screen-3.webp';
 import exampleA from './images/example-a.webp';
-import exampleBScreen1 from './images/example-b-screen-1.webp';
-import exampleBScreen2 from './images/example-b-screen-2.webp';
-import exampleBScreen3 from './images/example-b-screen-3.webp';
 import exampleB from './images/example-b.webp';
 import moddoCover from './images/moddo-cover.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
+import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
+import pluginsScreen2 from './images/yoouyeon-plugins-screen-2.webp';
+import pluginsScreen3 from './images/yoouyeon-plugins-screen-3.webp';
 import moddoScreen1 from './images/moddo-screen-1.webp';
 import moddoScreen2 from './images/moddo-screen-2.webp';
 import moddoScreen3 from './images/moddo-screen-3.webp';
@@ -104,7 +104,7 @@ const list: Project[] = [
       { label: '역할', value: '기획 · 설계 · 개발' },
       { label: '형태', value: 'Claude Code 플러그인' },
     ],
-    screens: [exampleBScreen1, exampleBScreen2, exampleBScreen3],
+    screens: [pluginsScreen1, pluginsScreen2, pluginsScreen3],
     notes: [
       {
         did: '인터뷰 에이전트의 이해도 판정을 별도 채점 에이전트와 점수 스크립트로 나눴습니다.',
