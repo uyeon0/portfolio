@@ -4,6 +4,7 @@ import exampleAScreen2 from './images/example-a-screen-2.webp';
 import exampleAScreen3 from './images/example-a-screen-3.webp';
 import exampleA from './images/example-a.webp';
 import exampleB from './images/example-b.webp';
+import githruCover from './images/githru-cover.webp';
 import moddoCover from './images/moddo-cover.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
@@ -16,7 +17,6 @@ import moddoScreen4 from './images/moddo-screen-4.webp';
 import exampleCScreen1 from './images/example-c-screen-1.webp';
 import exampleCScreen2 from './images/example-c-screen-2.webp';
 import exampleCScreen3 from './images/example-c-screen-3.webp';
-import exampleC from './images/example-c.webp';
 
 export type Project = {
   slug: string;
@@ -135,7 +135,7 @@ const list: Project[] = [
     name: 'Githru',
     year: 2024,
     color: '#f8e3ea',
-    cover: exampleC,
+    cover: githruCover,
     featured: false,
     summary:
       'Git 로그를 시각화해 개발 히스토리를 쉽게 이해하도록 돕는 오픈소스 VS Code 확장 프로그램입니다. 오픈소스 컨트리뷰션 아카데미에서 로그 파싱 성능과 테스트를 맡았습니다.',
