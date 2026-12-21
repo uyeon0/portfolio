@@ -57,7 +57,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        <p className={outro}>{project.outro}</p>
+        {project.outro && <p className={outro}>{project.outro}</p>}
       </article>
     </div>
   );
