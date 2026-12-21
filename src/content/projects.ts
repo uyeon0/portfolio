@@ -2,13 +2,13 @@ import type { StaticImageData } from 'next/image';
 import exampleAScreen1 from './images/example-a-screen-1.webp';
 import exampleAScreen2 from './images/example-a-screen-2.webp';
 import exampleAScreen3 from './images/example-a-screen-3.webp';
-import exampleA from './images/example-a.webp';
 import exampleB from './images/example-b.webp';
 import githruCover from './images/githru-cover.webp';
 import githruScreen1 from './images/githru-screen-1.webp';
 import githruScreen2 from './images/githru-screen-2.webp';
 import githruScreen3 from './images/githru-screen-3.webp';
 import moddoCover from './images/moddo-cover.webp';
+import peerCover from './images/peer-cover.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
 import pluginsScreen2 from './images/yoouyeon-plugins-screen-2.webp';
@@ -172,7 +172,7 @@ const list: Project[] = [
     name: 'peer',
     year: 2024,
     color: '#e8e4fa',
-    cover: exampleA,
+    cover: peerCover,
     featured: false,
     summary:
       '42 Seoul 커뮤니티원이 프로젝트와 스터디 팀을 찾고 함께하기까지의 과정을 단순하게 잇는 팀 빌딩 플랫폼입니다. 쪽지와 팀 게시판 기능을 만들었습니다.',
