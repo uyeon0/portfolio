@@ -7,6 +7,7 @@ import exampleBScreen1 from './images/example-b-screen-1.webp';
 import exampleBScreen2 from './images/example-b-screen-2.webp';
 import exampleBScreen3 from './images/example-b-screen-3.webp';
 import exampleB from './images/example-b.webp';
+import moddoCover from './images/moddo-cover.webp';
 import moddoScreen1 from './images/moddo-screen-1.webp';
 import moddoScreen2 from './images/moddo-screen-2.webp';
 import moddoScreen3 from './images/moddo-screen-3.webp';
@@ -37,7 +38,7 @@ const list: Project[] = [
     name: 'MODDO',
     year: 2026,
     color: '#ffeee3',
-    cover: exampleA,
+    cover: moddoCover,
     featured: true,
     summary:
       '모임이 끝난 뒤 정산하는 총무의 부담을 줄이는 서비스입니다. 지출을 참여자 수대로 나누고, 링크 하나로 정산을 공유합니다.',
