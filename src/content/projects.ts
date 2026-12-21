@@ -22,7 +22,7 @@ export type Project = {
   summary: string;
   meta: { label: string; value: string }[];
   screens: StaticImageData[];
-  notes: { did: string; result: string }[];
+  notes: { did: string; detail: string }[];
   outro: string;
   links: { label: string; href: string }[];
 };
@@ -38,15 +38,15 @@ const example = {
   notes: [
     {
       did: '예시: 목록이 느려서, 화면에 보이는 것만 먼저 불러오게 바꿨어요.',
-      result: '처음 뜨는 데 2.1초 걸리던 게 0.6초가 됐어요.',
+      detail: '처음 뜨는 데 2.1초 걸리던 게 0.6초가 됐어요.',
     },
     {
       did: '예시: 공유까지 거치는 화면이 많아서 세 화면을 하나로 합쳤어요.',
-      result: '공유하려면 다섯 번 누르던 걸 두 번으로 줄였어요.',
+      detail: '공유하려면 다섯 번 누르던 걸 두 번으로 줄였어요.',
     },
     {
       did: '예시: 같은 입력 오류가 자꾸 나서 검사 규칙을 한 곳에 모았어요.',
-      result: '얼마나 줄었는지는 아직 재 보지 못했어요.',
+      detail: '얼마나 줄었는지는 아직 재 보지 못했어요.',
     },
   ],
   outro:
