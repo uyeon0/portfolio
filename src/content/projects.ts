@@ -1,5 +1,4 @@
 import type { StaticImageData } from 'next/image';
-import exampleB from './images/example-b.webp';
 import githruCover from './images/githru-cover.webp';
 import githruScreen1 from './images/githru-screen-1.webp';
 import githruScreen2 from './images/githru-screen-2.webp';
