@@ -27,36 +27,6 @@ export type Project = {
   links: { label: string; href: string }[];
 };
 
-const example = {
-  summary: '무엇을 만들었는지 한두 문장으로 쓰는 자리예요. 누가 어떤 상황에서 쓰는 제품인지 적어요.',
-  meta: [
-    { label: '기간', value: '2026.10 — 12' },
-    { label: '인원', value: '1명' },
-    { label: '역할', value: '기획 · 개발' },
-    { label: '형태', value: '웹 앱' },
-  ],
-  notes: [
-    {
-      did: '예시: 목록이 느려서, 화면에 보이는 것만 먼저 불러오게 바꿨어요.',
-      detail: '처음 뜨는 데 2.1초 걸리던 게 0.6초가 됐어요.',
-    },
-    {
-      did: '예시: 공유까지 거치는 화면이 많아서 세 화면을 하나로 합쳤어요.',
-      detail: '공유하려면 다섯 번 누르던 걸 두 번으로 줄였어요.',
-    },
-    {
-      did: '예시: 같은 입력 오류가 자꾸 나서 검사 규칙을 한 곳에 모았어요.',
-      detail: '얼마나 줄었는지는 아직 재 보지 못했어요.',
-    },
-  ],
-  outro:
-    '예시: 화면 코드 초안과 테스트는 AI에게 맡기고, 구조와 뺄 기능은 제가 정했어요. 다음에는 처음부터 잴 숫자를 정해 두려고 해요.',
-  links: [
-    { label: '서비스 보기', href: 'https://example.dev' },
-    { label: 'GitHub', href: 'https://github.com/example' },
-  ],
-};
-
 const list: Project[] = [
   {
     slug: 'moddo',
@@ -154,14 +124,41 @@ const list: Project[] = [
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/claude-plugin' }],
   },
   {
-    ...example,
-    slug: 'example-c',
-    name: '예시 프로젝트 C',
-    year: 2025,
+    slug: 'githru',
+    name: 'Githru',
+    year: 2024,
     color: '#e6e2f4',
     cover: exampleC,
     featured: false,
+    summary:
+      'Git 로그를 시각화해 개발 히스토리를 쉽게 이해하도록 돕는 오픈소스 VS Code 확장 프로그램입니다. 오픈소스 컨트리뷰션 아카데미에서 로그 파싱 성능과 테스트를 맡았습니다.',
+    meta: [
+      { label: '기간', value: '2024.07 — 2024.11' },
+      { label: '참여', value: '오픈소스 컨트리뷰션 아카데미' },
+      { label: '역할', value: '컨트리뷰터' },
+      { label: '형태', value: 'VS Code 확장 프로그램' },
+    ],
     screens: [exampleCScreen1, exampleCScreen2, exampleCScreen3],
+    notes: [
+      {
+        did: 'Git 로그 파싱을 구분자 기반 커스텀 포맷으로 바꿨습니다.',
+        detail:
+          '기존 파서는 로그를 줄 단위로 분류했다가 다시 합치는 방식이라 느리고 읽기 어려웠습니다. 필드마다 구분자를 넣은 포맷을 설계해 split만으로 파싱하게 했고, 커밋 1,000개 기준 파싱 시간이 44.78% 줄었습니다.',
+      },
+      {
+        did: '커밋 형태별 테스트 케이스를 설계해 리팩터링 중 빠진 본문 파싱을 찾아 고쳤습니다.',
+        detail:
+          '기존 테스트는 단순한 사례만 다뤘습니다. 실제 커밋 로그와 git log 매뉴얼을 보고 첫 커밋, 머지 커밋, 본문 없는 커밋 같은 경우를 더했고, 그 과정에서 메시지 본문을 파싱하지 않던 누락을 찾았습니다. parser.ts의 Branch coverage는 76.19%에서 80%로 올랐습니다.',
+      },
+    ],
+    outro: '',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/githru/githru-vscode-ext' },
+      {
+        label: 'PR 목록',
+        href: 'https://github.com/githru/githru-vscode-ext/pulls?q=is%3Apr+author%3Ayoouyeon',
+      },
+    ],
   },
 ];
 
