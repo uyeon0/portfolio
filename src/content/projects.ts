@@ -5,6 +5,9 @@ import exampleAScreen3 from './images/example-a-screen-3.webp';
 import exampleA from './images/example-a.webp';
 import exampleB from './images/example-b.webp';
 import githruCover from './images/githru-cover.webp';
+import githruScreen1 from './images/githru-screen-1.webp';
+import githruScreen2 from './images/githru-screen-2.webp';
+import githruScreen3 from './images/githru-screen-3.webp';
 import moddoCover from './images/moddo-cover.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
@@ -14,9 +17,6 @@ import moddoScreen1 from './images/moddo-screen-1.webp';
 import moddoScreen2 from './images/moddo-screen-2.webp';
 import moddoScreen3 from './images/moddo-screen-3.webp';
 import moddoScreen4 from './images/moddo-screen-4.webp';
-import exampleCScreen1 from './images/example-c-screen-1.webp';
-import exampleCScreen2 from './images/example-c-screen-2.webp';
-import exampleCScreen3 from './images/example-c-screen-3.webp';
 
 export type Project = {
   slug: string;
@@ -145,7 +145,7 @@ const list: Project[] = [
       { label: '역할', value: '컨트리뷰터' },
       { label: '형태', value: 'VS Code 확장 프로그램' },
     ],
-    screens: [exampleCScreen1, exampleCScreen2, exampleCScreen3],
+    screens: [githruScreen1, githruScreen2, githruScreen3],
     notes: [
       {
         did: 'Git 로그 파싱을 구분자 기반 커스텀 포맷으로 바꿨습니다.',
