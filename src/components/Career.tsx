@@ -3,6 +3,8 @@ import { career } from '@/content/career';
 import { css } from 'styled-system/css';
 
 export default function Career() {
+  if (career.length === 0) return null;
+
   return (
     <Section title="Career">
       <ul className={list}>
