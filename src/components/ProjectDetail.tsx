@@ -37,7 +37,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         <h2 className={heading}>Screens</h2>
         <ul className={screens}>
           {project.screens.map((s, i) => (
-            <li key={s.src} className={screen} style={{ backgroundColor: project.color }}>
+            <li key={s.src} className={screen}>
               <Image
                 src={s}
                 alt={`${project.name} 화면 ${i + 1}`}
@@ -112,7 +112,13 @@ const screens = css({
   },
   scrollPaddingInlineStart: `[${edge}]`,
 });
-const screen = css({ flexShrink: '0', rounded: 'md', overflow: 'hidden', scrollSnapAlign: 'start' });
+const screen = css({
+  flexShrink: '0',
+  rounded: 'md',
+  overflow: 'hidden',
+  boxShadow: 'line',
+  scrollSnapAlign: 'start',
+});
 const screenImage = css({ display: 'block', w: 'auto', h: 'shot' });
 const notes = css({ display: 'grid', gap: '24' });
 const did = css({ fontSize: 'lg', fontWeight: 'semibold', lineHeight: 'tight' });
