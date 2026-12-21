@@ -8,6 +8,7 @@ import exampleBScreen2 from './images/example-b-screen-2.webp';
 import exampleBScreen3 from './images/example-b-screen-3.webp';
 import exampleB from './images/example-b.webp';
 import moddoCover from './images/moddo-cover.webp';
+import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import moddoScreen1 from './images/moddo-screen-1.webp';
 import moddoScreen2 from './images/moddo-screen-2.webp';
 import moddoScreen3 from './images/moddo-screen-3.webp';
@@ -93,7 +94,7 @@ const list: Project[] = [
     name: 'yoouyeon-plugins',
     year: 2026,
     color: '#e0eee5',
-    cover: exampleB,
+    cover: pluginsCover,
     featured: true,
     summary:
       '기술 아티클 학습과 알고리즘 풀이 기록처럼 반복되는 학습 과정을 자동화하는 Claude Code 플러그인 5개 모음입니다. 아티클 수집과 회상 인터뷰, LeetCode 풀이 기록, 한국어 문서와 커밋 메시지 작성을 맡습니다.',
