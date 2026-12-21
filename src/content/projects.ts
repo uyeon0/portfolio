@@ -160,6 +160,37 @@ const list: Project[] = [
       },
     ],
   },
+  {
+    slug: 'peer',
+    name: 'peer',
+    year: 2024,
+    color: '#e0eaf4',
+    cover: exampleA,
+    featured: false,
+    summary:
+      '42 Seoul 커뮤니티원이 프로젝트와 스터디 팀을 찾고 함께하기까지의 과정을 단순하게 잇는 팀 빌딩 플랫폼입니다. 쪽지와 팀 게시판 기능을 만들었습니다.',
+    meta: [
+      { label: '기간', value: '2023.11 — 2024.03' },
+      { label: '인원', value: '15명 (프론트엔드 7, 백엔드 6, 디자인 2)' },
+      { label: '역할', value: '프론트엔드' },
+      { label: '형태', value: '웹 서비스' },
+    ],
+    screens: [exampleAScreen1, exampleAScreen2, exampleAScreen3],
+    notes: [
+      {
+        did: '이전 메시지를 불러와도 보던 위치가 유지되는 무한 스크롤 훅을 만들었습니다.',
+        detail:
+          '쪽지 대화에서 이전 메시지를 위로 불러오면 보던 위치가 튀었습니다. 불러오기 전후의 scrollHeight 차이만큼 스크롤을 되돌려 위치를 지키고, 이를 useSWRInfinite로 감싼 훅으로 만들어 팀 공지사항과 게시판에서도 씁니다.',
+      },
+      {
+        did: 'store를 팩토리 함수로 만들어 초기 상태를 테스트할 수 있게 했습니다.',
+        detail:
+          '팀 활동이 끝난 뒤 2025년에 혼자 리팩터링하며 한 일입니다. store가 import 시점에 localStorage를 읽어 테스트에서 모킹이 적용되지 않았습니다. 팩토리 함수로 생성 시점을 늦추고 의존성을 주입해, 저장된 값에 따라 초기 상태가 맞게 잡히는지 테스트합니다.',
+      },
+    ],
+    outro: '',
+    links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/Peer-Frontend' }],
+  },
 ];
 
 // 같은 해 안에서는 위에 적은 순서를 따른다.
