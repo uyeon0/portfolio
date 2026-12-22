@@ -15,6 +15,11 @@ import peerScreen2 from './images/peer-screen-2.webp';
 import peerScreen3 from './images/peer-screen-3.webp';
 import peerScreen4 from './images/peer-screen-4.webp';
 import taltalCover from './images/taltal-cover.webp';
+import taltalScreen1 from './images/taltal-screen-1.webp';
+import taltalScreen2 from './images/taltal-screen-2.webp';
+import taltalScreen3 from './images/taltal-screen-3.webp';
+import taltalScreen4 from './images/taltal-screen-4.webp';
+import taltalScreen5 from './images/taltal-screen-5.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
 import pluginsScreen2 from './images/yoouyeon-plugins-screen-2.webp';
@@ -179,7 +184,7 @@ const list: Project[] = [
       { label: '역할', value: '기획, 디자인, 개발' },
       { label: '형태', value: '모바일 웹' },
     ],
-    screens: [],
+    screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
     notes: [],
     outro: '',
     links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
