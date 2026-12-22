@@ -53,4 +53,4 @@ const strengths = css({
   mx: 'auto',
   mt: '24',
 });
-const strength = css({ fontSize: 'sm', px: '16', py: '8', rounded: 'full', bg: 'white/55', boxShadow: 'line' });
+const strength = css({ fontSize: 'sm', px: '16', py: '8', rounded: 'full', boxShadow: 'chalk' });

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: token('colors.paper'),
+  themeColor: token('colors.ground'),
 };
 
 type Props = Readonly<{ children: React.ReactNode; modal: React.ReactNode }>;

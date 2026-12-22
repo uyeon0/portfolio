@@ -42,7 +42,7 @@ const header = css({
     top: '0',
     bottom: '-24',
     zIndex: '-1',
-    bg: 'paper/70',
+    bg: 'ground/70',
     backdropFilter: 'auto',
     backdropBlur: 'md',
     maskImage: 'linear-gradient(to bottom, black 40%, transparent)',
