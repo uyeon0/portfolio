@@ -47,12 +47,60 @@ export type Project = {
 
 const list: Project[] = [
   {
+    slug: 'last-one',
+    name: 'LAST ONE',
+    year: 2026,
+    color: '#cc5951',
+    cover: lastOneCover,
+    featured: true,
+    summary:
+      '친구 4~6명이 한자리에 모여 각자 휴대폰으로 하는 추리 게임 웹앱입니다. 게임 단계 진행과 실시간 동기화, 투표, 해설, 라운드 화면을 만들었습니다.',
+    meta: [
+      { label: '기간', value: '2026.11' },
+      { label: '인원', value: '5명 (PO 1, 개발 2, 디자인 2)' },
+      { label: '역할', value: '기획, 개발' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [lastOneScreen1, lastOneScreen2, lastOneScreen3, lastOneScreen4],
+    notes: [
+      {
+        did: '범인처럼 플레이어가 보면 안 되는 정보를 서버만 읽는 표로 나눴습니다.',
+        detail:
+          '방, 참가자, 배정, 투표를 Supabase 표에 두고 표마다 RLS로 읽을 수 있는 사람을 정했습니다. 범인 같은 비밀은 따로 둔 표에 넣어, 브라우저에서 직접 조회해도 보이지 않게 했습니다.',
+      },
+    ],
+    outro: '',
+    links: [
+      { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
+    ],
+  },
+  {
+    slug: 'taltal',
+    name: '탈탈',
+    year: 2026,
+    color: '#f59a4f',
+    cover: taltalCover,
+    featured: true,
+    summary: '장 본 재료와 양을 넣으면, 그 재료를 여러 요리에 나눠 쓰는 요리 묶음을 추천하는 모바일 웹 서비스입니다.',
+    meta: [
+      { label: '기간', value: '2026.10 ~ 2026.11' },
+      { label: '인원', value: '1명' },
+      { label: '역할', value: '기획, 디자인, 개발' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
+    notes: [],
+    outro: '',
+    links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
+  },
+  {
     slug: 'moddo',
     name: 'MODDO',
     year: 2026,
     color: '#ffb27f',
     cover: moddoCover,
-    featured: true,
+    featured: false,
     summary:
       '모임이 끝난 뒤 정산하는 총무의 부담을 줄이는 서비스입니다. 지출을 참여자 수대로 나누고, 링크 하나로 정산을 공유합니다.',
     meta: [
@@ -106,7 +154,7 @@ const list: Project[] = [
     year: 2026,
     color: '#72be95',
     cover: pluginsCover,
-    featured: true,
+    featured: false,
     summary:
       '기술 아티클 학습과 알고리즘 풀이 기록처럼 반복되는 학습 과정을 자동화하는 Claude Code 플러그인 5개 모음입니다. 아티클 수집과 회상 인터뷰, LeetCode 풀이 기록, 한국어 문서와 커밋 메시지 작성을 맡습니다.',
     meta: [
@@ -140,54 +188,6 @@ const list: Project[] = [
     ],
     outro: '',
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/claude-plugin' }],
-  },
-  {
-    slug: 'last-one',
-    name: 'LAST ONE',
-    year: 2026,
-    color: '#cc5951',
-    cover: lastOneCover,
-    featured: true,
-    summary:
-      '친구 4~6명이 한자리에 모여 각자 휴대폰으로 하는 추리 게임 웹앱입니다. 게임 단계 진행과 실시간 동기화, 투표, 해설, 라운드 화면을 만들었습니다.',
-    meta: [
-      { label: '기간', value: '2026.11' },
-      { label: '인원', value: '5명 (PO 1, 개발 2, 디자인 2)' },
-      { label: '역할', value: '기획, 개발' },
-      { label: '형태', value: '모바일 웹' },
-    ],
-    screens: [lastOneScreen1, lastOneScreen2, lastOneScreen3, lastOneScreen4],
-    notes: [
-      {
-        did: '범인처럼 플레이어가 보면 안 되는 정보를 서버만 읽는 표로 나눴습니다.',
-        detail:
-          '방, 참가자, 배정, 투표를 Supabase 표에 두고 표마다 RLS로 읽을 수 있는 사람을 정했습니다. 범인 같은 비밀은 따로 둔 표에 넣어, 브라우저에서 직접 조회해도 보이지 않게 했습니다.',
-      },
-    ],
-    outro: '',
-    links: [
-      { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
-      { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
-    ],
-  },
-  {
-    slug: 'taltal',
-    name: '탈탈',
-    year: 2026,
-    color: '#f59a4f',
-    cover: taltalCover,
-    featured: true,
-    summary: '장 본 재료와 양을 넣으면, 그 재료를 여러 요리에 나눠 쓰는 요리 묶음을 추천하는 모바일 웹 서비스입니다.',
-    meta: [
-      { label: '기간', value: '2026.10 ~ 2026.11' },
-      { label: '인원', value: '1명' },
-      { label: '역할', value: '기획, 디자인, 개발' },
-      { label: '형태', value: '모바일 웹' },
-    ],
-    screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
-    notes: [],
-    outro: '',
-    links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
   },
   {
     slug: 'githru',
