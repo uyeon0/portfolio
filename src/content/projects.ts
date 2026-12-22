@@ -80,7 +80,8 @@ const list: Project[] = [
     color: '#f59a4f',
     cover: taltalCover,
     featured: true,
-    summary: '장 본 재료와 양을 넣으면, 그 재료를 여러 요리에 나눠 쓰는 요리 묶음을 추천하는 모바일 웹 서비스입니다.',
+    summary:
+      '요리하고 남은 재료를 버리는 일을 줄이려고 만든 모바일 웹 서비스입니다. 가진 재료와 양을 넣으면 재료를 나눠 쓰는 요리 묶음을 추천합니다.',
     meta: [
       { label: '기간', value: '2026.10 ~ 2026.11' },
       { label: '인원', value: '1명' },
@@ -88,8 +89,31 @@ const list: Project[] = [
       { label: '형태', value: '모바일 웹' },
     ],
     screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
-    notes: [],
-    links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
+    notes: [
+      {
+        did: '레시피 하나가 아니라 요리 묶음을 추천하기로 했습니다.',
+        detail:
+          '설문에서 요리하는 31명 중 23명이 한 달 안에 재료를 버렸습니다. 기존 냉장고 앱은 레시피를 하나씩만 골라 줘서, 요리한 뒤 무엇이 남는지 알 수 없었습니다.',
+      },
+      {
+        did: '후보 고르기는 서버에, 묶음 찾기는 브라우저에 맡겼습니다.',
+        detail:
+          '서버가 가진 양으로 만들 수 있는 레시피 30개를 고르면, 브라우저가 화면을 멈추지 않고 그 안에서 묶음을 찾습니다.',
+      },
+      {
+        did: '빨리 상하는 재료부터 쓰도록 추천 기준을 바꿨습니다.',
+        detail:
+          '남는 무게만 줄이니 상추, 숙주 같은 가벼운 채소를 아예 쓰지 않았습니다. 빨리 상하는 재료를 무겁게 세도록 바꿔, 하나도 쓰지 않은 재료를 12개에서 8개로 줄였습니다. 빨리 상하는 재료가 남는 비율은 레시피를 하나씩 고르는 방식(47.8%)보다 낮은 33.2%였습니다.',
+      },
+      {
+        did: 'AI가 정리한 재료 이름을 정답셋으로 검증했습니다.',
+        detail: '생강즙을 강즙으로, 물엿을 물로 바꾼 AI의 실수를 채점으로 찾아냈고, 맞는 것만 골라 규칙에 넣었습니다.',
+      },
+    ],
+    links: [
+      { label: '서비스 보기', href: 'https://taltal.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/uyeon0/taltal' },
+    ],
   },
   {
     slug: 'moddo',
