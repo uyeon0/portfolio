@@ -8,8 +8,17 @@ export default function About() {
   return (
     <Section title="About">
       <p className={text}>{profile.about}</p>
+      {profile.ai && <p className={text}>{profile.ai}</p>}
+      {profile.tools.length > 0 && <p className={tools}>{profile.tools.join(' · ')}</p>}
     </Section>
   );
 }
 
-const text = css({ fontSize: 'lg', lineHeight: 'relaxed', letterSpacing: 'tight', wordBreak: 'keep-all' });
+const text = css({
+  '& + &': { mt: '24' },
+  fontSize: 'lg',
+  lineHeight: 'relaxed',
+  letterSpacing: 'tight',
+  wordBreak: 'keep-all',
+});
+const tools = css({ mt: '40', fontSize: 'sm', color: 'muted' });
