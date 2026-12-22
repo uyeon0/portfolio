@@ -14,6 +14,7 @@ import peerScreen1 from './images/peer-screen-1.webp';
 import peerScreen2 from './images/peer-screen-2.webp';
 import peerScreen3 from './images/peer-screen-3.webp';
 import peerScreen4 from './images/peer-screen-4.webp';
+import taltalCover from './images/taltal-cover.webp';
 import pluginsCover from './images/yoouyeon-plugins-cover.webp';
 import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
 import pluginsScreen2 from './images/yoouyeon-plugins-screen-2.webp';
@@ -163,6 +164,25 @@ const list: Project[] = [
       { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
     ],
+  },
+  {
+    slug: 'taltal',
+    name: '탈탈',
+    year: 2026,
+    color: '#f59a4f',
+    cover: taltalCover,
+    featured: true,
+    summary: '장 본 재료와 양을 넣으면, 그 재료를 여러 요리에 나눠 쓰는 요리 묶음을 추천하는 모바일 웹 서비스입니다.',
+    meta: [
+      { label: '기간', value: '2026.10 ~ 2026.11' },
+      { label: '인원', value: '1명' },
+      { label: '역할', value: '기획, 디자인, 개발' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [],
+    notes: [],
+    outro: '',
+    links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
   },
   {
     slug: 'githru',
