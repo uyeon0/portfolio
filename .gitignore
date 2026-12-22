@@ -41,8 +41,11 @@ yarn-error.log*
 next-env.d.ts
 
 # 개발이 끝난 뒤 정리해서 올림
-/docs/
 /drafts/
+
+# 작업 메모는 올리지 않고, 위임 로그만 올림
+/docs/*
+!/docs/위임로그/
 
 # Panda
 styled-system
