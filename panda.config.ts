@@ -15,10 +15,20 @@ export default defineConfig({
     'html:has(dialog[open])': { overflow: 'hidden' },
     body: {
       fontFamily: 'body',
-      color: 'ink',
+      color: 'white',
       minHeight: '100vh',
       WebkitFontSmoothing: 'antialiased',
-      background: 'paper',
+      background: 'ground',
+    },
+    // 바탕에 까는 종이 입자. 글과 그림 뒤에 깔린다.
+    'body::before': {
+      content: '""',
+      position: 'fixed',
+      inset: '0',
+      zIndex: '-1',
+      pointerEvents: 'none',
+      backgroundImage: '[url(/grain.svg)]',
+      mixBlendMode: 'soft-light',
     },
     '::selection': { background: 'lemon/70' },
     a: {
@@ -26,7 +36,7 @@ export default defineConfig({
       textDecorationLine: 'underline',
       textUnderlineOffset: '4px',
       textDecorationThickness: '1px',
-      textDecorationColor: 'ink/35',
+      textDecorationColor: 'underline',
       transition: 'text-decoration-color token(durations.fast)',
     },
     'a:hover': { textDecorationColor: 'lemon', textDecorationThickness: '3px' },
@@ -37,8 +47,10 @@ export default defineConfig({
   theme: {
     semanticTokens: {
       colors: {
-        // 흐린 글자
-        muted: { value: 'color-mix(in srgb, {colors.ink} 70%, transparent)' },
+        // 흐린 글자. 바탕 위(흰 글자)와 창 안(진한 글자) 모두에서 글자색을 따라 흐려진다.
+        muted: { value: 'color-mix(in srgb, currentColor 90%, transparent)' },
+        // 링크 밑줄
+        underline: { value: 'color-mix(in srgb, currentColor 35%, transparent)' },
         // 스크롤바 막대
         scrollbar: { value: 'color-mix(in srgb, {colors.ink} 20%, transparent)' },
       },
@@ -49,7 +61,8 @@ export default defineConfig({
         ink: { value: '#222222' }, // 글자
         white: { value: '#ffffff' }, // 면
         lemon: { value: '#ffd84d' }, // 강조
-        paper: { value: '#f3f3f1' }, // 바탕
+        ground: { value: '#4d7090' }, // 바탕
+        paper: { value: '#f3f3f1' }, // 창 틀
         // 브라우저 창 신호등
         light: {
           close: { value: '#ff5f57' },
@@ -106,6 +119,7 @@ export default defineConfig({
       },
       shadows: {
         line: { value: '0 0 0 0.5px rgba(29, 51, 70, 0.15)' }, // 테두리 대신 얇은 선
+        chalk: { value: 'inset 0 0 0 1px rgba(255, 255, 255, 0.72)' }, // 바탕 위 흰 테두리
         float: { value: '0 20px 40px -30px rgba(29, 51, 70, 0.4)' }, // 카드·창 아래 옅은 그림자
         window: { value: '0 40px 90px -30px rgba(34, 34, 34, 0.5), 0 0 0 0.5px rgba(34, 34, 34, 0.25)' },
       },

@@ -17,6 +17,8 @@ const RETURN_MS = 1000;
 // 스크롤하면 작아지며 오른쪽 아래 구석으로 간다. 화면 높이의 70%를 내리면 도착한다.
 // scale은 휴대폰과 넓은 화면에서 줄어든 크기, right와 bottom은 구석에서 띄우는 거리(px).
 const DOCK = { until: 0.7, scale: { phone: 0.32, wide: 0.42 }, right: 12, bottom: 24 };
+// 휴대폰 첫 화면에서는 둘레의 궤도가 보이도록 얼굴을 200px로 줄인다.
+const PHONE = 200;
 // 휴대폰에서 구석에 있을 때 바라보는 방향. 글이 있는 왼쪽 위를 본다.
 const READ = { x: -0.1, y: -0.35 };
 
@@ -40,12 +42,13 @@ export default function Face() {
       const s = spot.getBoundingClientRect();
       const { clientWidth: w, clientHeight: h } = document.documentElement;
       const scale = wide.matches ? DOCK.scale.wide : DOCK.scale.phone;
+      const start = wide.matches ? 1 : PHONE / SIZE;
       docked = ease(Math.min(1, scrollY / (h * DOCK.until)));
       const x0 = s.left;
       const y0 = s.top + scrollY;
       const x1 = w - SIZE * scale - DOCK.right;
       const y1 = h - SIZE * scale - DOCK.bottom;
-      el.style.transform = `translate(${x0 + (x1 - x0) * docked}px, ${y0 + (y1 - y0) * docked}px) scale(${1 + (scale - 1) * docked})`;
+      el.style.transform = `translate(${x0 + (x1 - x0) * docked}px, ${y0 + (y1 - y0) * docked}px) scale(${start + (scale - start) * docked})`;
     };
     place();
     window.addEventListener('scroll', place, { passive: true });
@@ -238,7 +241,7 @@ function glasses(THREE: Three, model: Object3D) {
 }
 
 // 그림 크기라 토큰 밖 값을 쓴다.
-const face = css({ w: '[240px]', h: '[240px]', mx: 'auto' });
+const face = css({ w: { base: '[200px]', md: '[240px]' }, h: { base: '[200px]', md: '[240px]' }, mx: 'auto' });
 const float = css({
   position: 'fixed',
   top: '0',
