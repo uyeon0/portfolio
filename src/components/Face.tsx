@@ -12,19 +12,44 @@ const GLASSES = { min: [0.215, 0.2443, 0.7561], max: [0.7936, 0.5, 0.9786] };
 // 고개를 돌리는 최대 각도(라디안)와 따라가는 빠르기.
 const TURN = { x: 0.3, y: 0.5 };
 const EASE = 0.08;
-// 손가락을 뗀 뒤 정면으로 돌아오기까지 기다리는 시간.
+// 손가락을 뗀 뒤 돌아오기까지 기다리는 시간.
 const RETURN_MS = 1000;
+// 스크롤하면 작아지며 오른쪽 아래 구석으로 간다. 화면 높이의 70%를 내리면 도착한다.
+// scale은 휴대폰과 넓은 화면에서 줄어든 크기, right와 bottom은 구석에서 띄우는 거리(px).
+const DOCK = { until: 0.7, scale: { phone: 0.32, wide: 0.42 }, right: 12, bottom: 24 };
+// 휴대폰에서 구석에 있을 때 바라보는 방향. 글이 있는 왼쪽 위를 본다.
+const READ = { x: -0.1, y: -0.35 };
 
 const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 export default function Face() {
+  const slot = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const spot = slot.current;
     const el = ref.current;
-    if (!el) return;
+    if (!spot || !el) return;
     let stop = () => {};
     let cancelled = false;
+
+    const wide = matchMedia('(min-width: 720px)');
+    let docked = 0;
+    const place = () => {
+      const s = spot.getBoundingClientRect();
+      const { clientWidth: w, clientHeight: h } = document.documentElement;
+      const scale = wide.matches ? DOCK.scale.wide : DOCK.scale.phone;
+      docked = ease(Math.min(1, scrollY / (h * DOCK.until)));
+      const x0 = s.left;
+      const y0 = s.top + scrollY;
+      const x1 = w - SIZE * scale - DOCK.right;
+      const y1 = h - SIZE * scale - DOCK.bottom;
+      el.style.transform = `translate(${x0 + (x1 - x0) * docked}px, ${y0 + (y1 - y0) * docked}px) scale(${1 + (scale - 1) * docked})`;
+    };
+    place();
+    window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('resize', place);
 
     (async () => {
       const THREE = await import('three');
@@ -67,6 +92,7 @@ export default function Face() {
       const target = { x: 0, y: 0 };
       let frame = 0;
       let back = 0;
+      let touching = false;
       const tick = () => {
         head.rotation.x += (target.x - head.rotation.x) * EASE;
         head.rotation.y += (target.y - head.rotation.y) * EASE;
@@ -85,20 +111,37 @@ export default function Face() {
         const dy = (clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
         turn(clamp(dy) * TURN.x, clamp(dx) * TURN.y);
       };
+      // 손가락이 없을 때 볼 곳. 휴대폰은 구석으로 갈수록 글 쪽을 본다.
+      const rest = () => (wide.matches ? turn(0, 0) : turn(READ.x * docked, READ.y * docked));
       // 터치는 아래 touch 이벤트가 맡는다. pointer 이벤트는 스크롤이 시작되면 끊긴다.
+      let cursor: { x: number; y: number } | null = null;
       const onPointer = (e: PointerEvent) => {
-        if (e.pointerType !== 'touch') look(e.clientX, e.clientY);
+        if (e.pointerType === 'touch') return;
+        cursor = { x: e.clientX, y: e.clientY };
+        look(cursor.x, cursor.y);
       };
       const onTouch = (e: TouchEvent) => {
+        touching = true;
         clearTimeout(back);
+        back = 0;
         const t = e.touches[0];
         if (t) look(t.clientX, t.clientY);
       };
       const onTouchEnd = () => {
+        touching = false;
         clearTimeout(back);
-        back = window.setTimeout(() => turn(0, 0), RETURN_MS);
+        back = window.setTimeout(() => {
+          back = 0;
+          rest();
+        }, RETURN_MS);
+      };
+      // 스크롤로 얼굴 자리가 바뀌어도 커서를 계속 바라본다.
+      const onScroll = () => {
+        if (cursor) look(cursor.x, cursor.y);
+        else if (!touching && !back) rest();
       };
       window.addEventListener('pointermove', onPointer);
+      window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('touchstart', onTouch, { passive: true });
       window.addEventListener('touchmove', onTouch, { passive: true });
       window.addEventListener('touchend', onTouchEnd);
@@ -106,6 +149,7 @@ export default function Face() {
 
       stop = () => {
         window.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('scroll', onScroll);
         window.removeEventListener('touchstart', onTouch);
         window.removeEventListener('touchmove', onTouch);
         window.removeEventListener('touchend', onTouchEnd);
@@ -120,10 +164,16 @@ export default function Face() {
     return () => {
       cancelled = true;
       stop();
+      window.removeEventListener('scroll', place);
+      window.removeEventListener('resize', place);
     };
   }, []);
 
-  return <div ref={ref} className={face} aria-hidden />;
+  return (
+    <div ref={slot} className={face} aria-hidden>
+      <div ref={ref} className={float} />
+    </div>
+  );
 }
 
 type Three = typeof ThreeModule;
@@ -187,9 +237,15 @@ function glasses(THREE: Three, model: Object3D) {
   return group;
 }
 
-const face = css({
-  // 그림 크기라 토큰 밖 값을 쓴다.
+// 그림 크기라 토큰 밖 값을 쓴다.
+const face = css({ w: '[240px]', h: '[240px]', mx: 'auto' });
+const float = css({
+  position: 'fixed',
+  top: '0',
+  left: '0',
+  zIndex: '5',
   w: '[240px]',
   h: '[240px]',
-  mx: 'auto',
+  transformOrigin: 'top left',
+  willChange: 'transform',
 });
