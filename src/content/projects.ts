@@ -41,7 +41,6 @@ export type Project = {
   meta: { label: string; value: string }[];
   screens: StaticImageData[];
   notes: { did: string; detail: string }[];
-  outro: string;
   links: { label: string; href: string }[];
 };
 
@@ -69,7 +68,6 @@ const list: Project[] = [
           '방, 참가자, 배정, 투표를 Supabase 표에 두고 표마다 RLS로 읽을 수 있는 사람을 정했습니다. 범인 같은 비밀은 따로 둔 표에 넣어, 브라우저에서 직접 조회해도 보이지 않게 했습니다.',
       },
     ],
-    outro: '',
     links: [
       { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
@@ -82,7 +80,8 @@ const list: Project[] = [
     color: '#f59a4f',
     cover: taltalCover,
     featured: true,
-    summary: '장 본 재료와 양을 넣으면, 그 재료를 여러 요리에 나눠 쓰는 요리 묶음을 추천하는 모바일 웹 서비스입니다.',
+    summary:
+      '요리하고 남은 재료를 버리는 일을 줄이려고 만든 모바일 웹 서비스입니다. 가진 재료와 양을 넣으면 재료를 나눠 쓰는 요리 묶음을 추천합니다.',
     meta: [
       { label: '기간', value: '2026.10 ~ 2026.11' },
       { label: '인원', value: '1명' },
@@ -90,9 +89,31 @@ const list: Project[] = [
       { label: '형태', value: '모바일 웹' },
     ],
     screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
-    notes: [],
-    outro: '',
-    links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
+    notes: [
+      {
+        did: '레시피 하나가 아니라 요리 묶음을 추천하기로 했습니다.',
+        detail:
+          '설문에서 요리하는 31명 중 23명이 한 달 안에 재료를 버렸습니다. 기존 냉장고 앱은 레시피를 하나씩만 골라 줘서, 요리한 뒤 무엇이 남는지 알 수 없었습니다.',
+      },
+      {
+        did: '후보 고르기는 서버에, 묶음 찾기는 브라우저에 맡겼습니다.',
+        detail:
+          '서버가 가진 양으로 만들 수 있는 레시피 30개를 고르면, 브라우저가 화면을 멈추지 않고 그 안에서 묶음을 찾습니다.',
+      },
+      {
+        did: '빨리 상하는 재료부터 쓰도록 추천 기준을 바꿨습니다.',
+        detail:
+          '남는 무게만 줄이니 상추, 숙주 같은 가벼운 채소를 아예 쓰지 않았습니다. 빨리 상하는 재료를 무겁게 세도록 바꿔, 하나도 쓰지 않은 재료를 12개에서 8개로 줄였습니다. 빨리 상하는 재료가 남는 비율은 레시피를 하나씩 고르는 방식(47.8%)보다 낮은 33.2%였습니다.',
+      },
+      {
+        did: 'AI가 정리한 재료 이름을 정답셋으로 검증했습니다.',
+        detail: '생강즙을 강즙으로, 물엿을 물로 바꾼 AI의 실수를 채점으로 찾아냈고, 맞는 것만 골라 규칙에 넣었습니다.',
+      },
+    ],
+    links: [
+      { label: '서비스 보기', href: 'https://taltal.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/uyeon0/taltal' },
+    ],
   },
   {
     slug: 'moddo',
@@ -142,7 +163,6 @@ const list: Project[] = [
           '요청마다 모킹 여부를 헤더로 정하고, 헤더가 없는 요청은 실서버로 그대로 보냅니다. 그래서 API가 배포된 뒤 발표까지 남은 3일 동안 모킹 API 12개를 실제 API로 바로 옮길 수 있었습니다.',
       },
     ],
-    outro: '',
     links: [
       { label: '서비스 보기', href: 'https://moddo.kr' },
       { label: 'GitHub', href: 'https://github.com/moddo-kr/moddo-frontend' },
@@ -186,7 +206,6 @@ const list: Project[] = [
           '문서 규칙 검사를 모두 스크립트에 맡기자 실제 문서에서 127건을 잘못 걸러냈습니다. 볼드 개수처럼 셀 수 있는 규칙만 스크립트에 남기고, 문맥을 읽어야 하는 규칙은 모델이 판단합니다.',
       },
     ],
-    outro: '',
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/claude-plugin' }],
   },
   {
@@ -217,7 +236,6 @@ const list: Project[] = [
           '기존 테스트는 단순한 사례만 다뤘습니다. 실제 커밋 로그와 git log 매뉴얼을 보고 첫 커밋, 머지 커밋, 본문 없는 커밋 같은 경우를 더했고, 그 과정에서 메시지 본문을 파싱하지 않던 누락을 찾았습니다. parser.ts의 Branch coverage는 76.19%에서 80%로 올랐습니다.',
       },
     ],
-    outro: '',
     links: [
       { label: 'GitHub', href: 'https://github.com/githru/githru-vscode-ext' },
       {
@@ -254,7 +272,6 @@ const list: Project[] = [
           '팀 활동이 끝난 뒤 2025년에 혼자 리팩터링하며 한 일입니다. store가 import 시점에 localStorage를 읽어 테스트에서 모킹이 적용되지 않았습니다. 팩토리 함수로 생성 시점을 늦추고 의존성을 주입해, 저장된 값에 따라 초기 상태가 맞게 잡히는지 테스트합니다.',
       },
     ],
-    outro: '',
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/Peer-Frontend' }],
   },
 ];
