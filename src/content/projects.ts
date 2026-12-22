@@ -3,6 +3,7 @@ import githruCover from './images/githru-cover.webp';
 import githruScreen1 from './images/githru-screen-1.webp';
 import githruScreen2 from './images/githru-screen-2.webp';
 import githruScreen3 from './images/githru-screen-3.webp';
+import lastOneCover from './images/last-one-cover.webp';
 import moddoCover from './images/moddo-cover.webp';
 import peerCover from './images/peer-cover.webp';
 import peerScreen1 from './images/peer-screen-1.webp';
@@ -129,6 +130,35 @@ const list: Project[] = [
     ],
     outro: '',
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/claude-plugin' }],
+  },
+  {
+    slug: 'last-one',
+    name: 'LAST ONE',
+    year: 2026,
+    color: '#cc5951',
+    cover: lastOneCover,
+    featured: true,
+    summary:
+      '친구 4~6명이 한자리에 모여 각자 휴대폰으로 하는 추리 게임 웹앱입니다. 게임 단계 진행과 실시간 동기화, 투표, 해설, 라운드 화면을 만들었습니다.',
+    meta: [
+      { label: '기간', value: '2026.11' },
+      { label: '인원', value: '5명 (PO 1, 개발 2, 디자인 2)' },
+      { label: '역할', value: '기획, 개발' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [],
+    notes: [
+      {
+        did: '범인처럼 플레이어가 보면 안 되는 정보를 서버만 읽는 표로 나눴습니다.',
+        detail:
+          '방, 참가자, 배정, 투표를 Supabase 표에 두고 표마다 RLS로 읽을 수 있는 사람을 정했습니다. 범인 같은 비밀은 따로 둔 표에 넣어, 브라우저에서 직접 조회해도 보이지 않게 했습니다.',
+      },
+    ],
+    outro: '',
+    links: [
+      { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
+    ],
   },
   {
     slug: 'githru',
