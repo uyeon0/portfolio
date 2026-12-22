@@ -41,7 +41,6 @@ export type Project = {
   meta: { label: string; value: string }[];
   screens: StaticImageData[];
   notes: { did: string; detail: string }[];
-  outro: string;
   links: { label: string; href: string }[];
 };
 
@@ -69,7 +68,6 @@ const list: Project[] = [
           '방, 참가자, 배정, 투표를 Supabase 표에 두고 표마다 RLS로 읽을 수 있는 사람을 정했습니다. 범인 같은 비밀은 따로 둔 표에 넣어, 브라우저에서 직접 조회해도 보이지 않게 했습니다.',
       },
     ],
-    outro: '',
     links: [
       { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
@@ -91,7 +89,6 @@ const list: Project[] = [
     ],
     screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
     notes: [],
-    outro: '',
     links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
   },
   {
@@ -142,7 +139,6 @@ const list: Project[] = [
           '요청마다 모킹 여부를 헤더로 정하고, 헤더가 없는 요청은 실서버로 그대로 보냅니다. 그래서 API가 배포된 뒤 발표까지 남은 3일 동안 모킹 API 12개를 실제 API로 바로 옮길 수 있었습니다.',
       },
     ],
-    outro: '',
     links: [
       { label: '서비스 보기', href: 'https://moddo.kr' },
       { label: 'GitHub', href: 'https://github.com/moddo-kr/moddo-frontend' },
@@ -186,7 +182,6 @@ const list: Project[] = [
           '문서 규칙 검사를 모두 스크립트에 맡기자 실제 문서에서 127건을 잘못 걸러냈습니다. 볼드 개수처럼 셀 수 있는 규칙만 스크립트에 남기고, 문맥을 읽어야 하는 규칙은 모델이 판단합니다.',
       },
     ],
-    outro: '',
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/claude-plugin' }],
   },
   {
@@ -217,7 +212,6 @@ const list: Project[] = [
           '기존 테스트는 단순한 사례만 다뤘습니다. 실제 커밋 로그와 git log 매뉴얼을 보고 첫 커밋, 머지 커밋, 본문 없는 커밋 같은 경우를 더했고, 그 과정에서 메시지 본문을 파싱하지 않던 누락을 찾았습니다. parser.ts의 Branch coverage는 76.19%에서 80%로 올랐습니다.',
       },
     ],
-    outro: '',
     links: [
       { label: 'GitHub', href: 'https://github.com/githru/githru-vscode-ext' },
       {
@@ -254,7 +248,6 @@ const list: Project[] = [
           '팀 활동이 끝난 뒤 2025년에 혼자 리팩터링하며 한 일입니다. store가 import 시점에 localStorage를 읽어 테스트에서 모킹이 적용되지 않았습니다. 팩토리 함수로 생성 시점을 늦추고 의존성을 주입해, 저장된 값에 따라 초기 상태가 맞게 잡히는지 테스트합니다.',
       },
     ],
-    outro: '',
     links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/Peer-Frontend' }],
   },
 ];

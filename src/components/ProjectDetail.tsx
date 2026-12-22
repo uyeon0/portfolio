@@ -57,7 +57,6 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        {project.outro && <p className={outro}>{project.outro}</p>}
       </article>
     </div>
   );
@@ -123,5 +122,4 @@ const screenImage = css({ display: 'block', w: 'auto', h: 'shot' });
 const notes = css({ display: 'grid', gap: '24' });
 const did = css({ fontSize: 'lg', fontWeight: 'semibold', lineHeight: 'tight' });
 const noteDetail = css({ mt: '4', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
-const outro = css({ mt: '40', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
 const links = css({ display: 'flex', gap: '16', mt: '24', fontSize: 'md' });
