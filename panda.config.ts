@@ -48,7 +48,7 @@ export default defineConfig({
     semanticTokens: {
       colors: {
         // 흐린 글자. 바탕 위(흰 글자)와 창 안(진한 글자) 모두에서 글자색을 따라 흐려진다.
-        muted: { value: 'color-mix(in srgb, currentColor 85%, transparent)' },
+        muted: { value: 'color-mix(in srgb, currentColor 90%, transparent)' },
         // 링크 밑줄
         underline: { value: 'color-mix(in srgb, currentColor 35%, transparent)' },
         // 스크롤바 막대
