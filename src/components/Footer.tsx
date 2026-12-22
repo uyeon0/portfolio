@@ -33,7 +33,8 @@ const footer = css({
   maxW: 'grid',
   mx: 'auto',
   px: '24',
-  pb: '40',
+  // 구석으로 내려온 얼굴이 링크를 가리지 않게 얼굴이 차지하는 높이보다 넉넉히 비운다.
+  pb: { base: '120', md: '[160px]' },
   fontSize: 'sm',
   color: 'muted',
 });
