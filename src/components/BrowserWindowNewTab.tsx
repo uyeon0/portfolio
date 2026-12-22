@@ -10,7 +10,7 @@ export default function BrowserWindowNewTab({ onPick }: { onPick: (slug: string)
           <li key={p.slug}>
             <button type="button" className={tile} onClick={() => onPick(p.slug)}>
               <span className={thumb} style={{ backgroundColor: p.color }}>
-                <Image src={p.cover} alt="" placeholder="blur" sizes="150px" className={thumbImage} />
+                <Image src={p.cover} alt="" placeholder="blur" unoptimized className={thumbImage} />
               </span>
               <span className={name}>{p.name}</span>
             </button>

@@ -1,4 +1,5 @@
 import About from '@/components/About';
+import Activities from '@/components/Activities';
 import Career from '@/components/Career';
 import Contact from '@/components/Contact';
 import Intro from '@/components/Intro';
@@ -12,6 +13,7 @@ export default function Home() {
       <About />
       <Career />
       <Projects />
+      <Activities />
       <Contact />
     </main>
   );

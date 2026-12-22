@@ -11,7 +11,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             src={project.cover}
             alt={`${project.name} 대표 화면`}
             placeholder="blur"
-            sizes="(min-width: 720px) 560px, 100vw"
+            unoptimized
             className={coverImage}
           />
         </div>
@@ -37,7 +37,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         <h2 className={heading}>Screens</h2>
         <ul className={screens}>
           {project.screens.map((s, i) => (
-            <li key={s.src} className={screen} style={{ backgroundColor: project.color }}>
+            <li key={s.src} className={screen}>
               <Image
                 src={s}
                 alt={`${project.name} 화면 ${i + 1}`}
@@ -53,11 +53,11 @@ export default function ProjectDetail({ project }: { project: Project }) {
           {project.notes.map((n) => (
             <li key={n.did}>
               <p className={did}>{n.did}</p>
-              <p className={result}>{n.result}</p>
+              <p className={noteDetail}>{n.detail}</p>
             </li>
           ))}
         </ul>
-        <p className={outro}>{project.outro}</p>
+        {project.outro && <p className={outro}>{project.outro}</p>}
       </article>
     </div>
   );
@@ -112,10 +112,16 @@ const screens = css({
   },
   scrollPaddingInlineStart: `[${edge}]`,
 });
-const screen = css({ flexShrink: '0', rounded: 'md', overflow: 'hidden', scrollSnapAlign: 'start' });
+const screen = css({
+  flexShrink: '0',
+  rounded: 'md',
+  overflow: 'hidden',
+  boxShadow: 'line',
+  scrollSnapAlign: 'start',
+});
 const screenImage = css({ display: 'block', w: 'auto', h: 'shot' });
 const notes = css({ display: 'grid', gap: '24' });
 const did = css({ fontSize: 'lg', fontWeight: 'semibold', lineHeight: 'tight' });
-const result = css({ mt: '4', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
+const noteDetail = css({ mt: '4', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
 const outro = css({ mt: '40', fontSize: 'md', lineHeight: 'relaxed', color: 'muted' });
 const links = css({ display: 'flex', gap: '16', mt: '24', fontSize: 'md' });

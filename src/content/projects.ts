@@ -1,92 +1,261 @@
 import type { StaticImageData } from 'next/image';
-import exampleAScreen1 from './images/example-a-screen-1.webp';
-import exampleAScreen2 from './images/example-a-screen-2.webp';
-import exampleAScreen3 from './images/example-a-screen-3.webp';
-import exampleA from './images/example-a.webp';
-import exampleBScreen1 from './images/example-b-screen-1.webp';
-import exampleBScreen2 from './images/example-b-screen-2.webp';
-import exampleBScreen3 from './images/example-b-screen-3.webp';
-import exampleB from './images/example-b.webp';
-import exampleCScreen1 from './images/example-c-screen-1.webp';
-import exampleCScreen2 from './images/example-c-screen-2.webp';
-import exampleCScreen3 from './images/example-c-screen-3.webp';
-import exampleC from './images/example-c.webp';
+import githruCover from './images/githru-cover.webp';
+import githruScreen1 from './images/githru-screen-1.webp';
+import githruScreen2 from './images/githru-screen-2.webp';
+import githruScreen3 from './images/githru-screen-3.webp';
+import lastOneCover from './images/last-one-cover.webp';
+import lastOneScreen1 from './images/last-one-screen-1.webp';
+import lastOneScreen2 from './images/last-one-screen-2.webp';
+import lastOneScreen3 from './images/last-one-screen-3.webp';
+import lastOneScreen4 from './images/last-one-screen-4.webp';
+import moddoCover from './images/moddo-cover.webp';
+import peerCover from './images/peer-cover.webp';
+import peerScreen1 from './images/peer-screen-1.webp';
+import peerScreen2 from './images/peer-screen-2.webp';
+import peerScreen3 from './images/peer-screen-3.webp';
+import peerScreen4 from './images/peer-screen-4.webp';
+import taltalCover from './images/taltal-cover.webp';
+import taltalScreen1 from './images/taltal-screen-1.webp';
+import taltalScreen2 from './images/taltal-screen-2.webp';
+import taltalScreen3 from './images/taltal-screen-3.webp';
+import taltalScreen4 from './images/taltal-screen-4.webp';
+import taltalScreen5 from './images/taltal-screen-5.webp';
+import pluginsCover from './images/yoouyeon-plugins-cover.webp';
+import pluginsScreen1 from './images/yoouyeon-plugins-screen-1.webp';
+import pluginsScreen2 from './images/yoouyeon-plugins-screen-2.webp';
+import pluginsScreen3 from './images/yoouyeon-plugins-screen-3.webp';
+import moddoScreen1 from './images/moddo-screen-1.webp';
+import moddoScreen2 from './images/moddo-screen-2.webp';
+import moddoScreen3 from './images/moddo-screen-3.webp';
+import moddoScreen4 from './images/moddo-screen-4.webp';
 
 export type Project = {
   slug: string;
   name: string;
   year: number;
   color: string;
+  // 1344×840 무손실 webp. Next가 다시 압축하면 색 글자 가장자리가 번져서, 커버를 그리는 곳에서는 unoptimized로 원본을 보낸다.
   cover: StaticImageData;
   featured: boolean;
   summary: string;
   meta: { label: string; value: string }[];
   screens: StaticImageData[];
-  notes: { did: string; result: string }[];
+  notes: { did: string; detail: string }[];
   outro: string;
   links: { label: string; href: string }[];
 };
 
-const example = {
-  summary: '무엇을 만들었는지 한두 문장으로 쓰는 자리예요. 누가 어떤 상황에서 쓰는 제품인지 적어요.',
-  meta: [
-    { label: '기간', value: '2026.10 — 12' },
-    { label: '인원', value: '1명' },
-    { label: '역할', value: '기획 · 개발' },
-    { label: '형태', value: '웹 앱' },
-  ],
-  notes: [
-    {
-      did: '예시: 목록이 느려서, 화면에 보이는 것만 먼저 불러오게 바꿨어요.',
-      result: '처음 뜨는 데 2.1초 걸리던 게 0.6초가 됐어요.',
-    },
-    {
-      did: '예시: 공유까지 거치는 화면이 많아서 세 화면을 하나로 합쳤어요.',
-      result: '공유하려면 다섯 번 누르던 걸 두 번으로 줄였어요.',
-    },
-    {
-      did: '예시: 같은 입력 오류가 자꾸 나서 검사 규칙을 한 곳에 모았어요.',
-      result: '얼마나 줄었는지는 아직 재 보지 못했어요.',
-    },
-  ],
-  outro:
-    '예시: 화면 코드 초안과 테스트는 AI에게 맡기고, 구조와 뺄 기능은 제가 정했어요. 다음에는 처음부터 잴 숫자를 정해 두려고 해요.',
-  links: [
-    { label: '서비스 보기', href: 'https://example.dev' },
-    { label: 'GitHub', href: 'https://github.com/example' },
-  ],
-};
-
 const list: Project[] = [
   {
-    ...example,
-    slug: 'example-a',
-    name: '예시 프로젝트 A',
+    slug: 'last-one',
+    name: 'LAST ONE',
     year: 2026,
-    color: '#dcefe4',
-    cover: exampleA,
+    color: '#cc5951',
+    cover: lastOneCover,
     featured: true,
-    screens: [exampleAScreen1, exampleAScreen2, exampleAScreen3],
+    summary:
+      '친구 4~6명이 한자리에 모여 각자 휴대폰으로 하는 추리 게임 웹앱입니다. 게임 단계 진행과 실시간 동기화, 투표, 해설, 라운드 화면을 만들었습니다.',
+    meta: [
+      { label: '기간', value: '2026.11' },
+      { label: '인원', value: '5명 (PO 1, 개발 2, 디자인 2)' },
+      { label: '역할', value: '기획, 개발' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [lastOneScreen1, lastOneScreen2, lastOneScreen3, lastOneScreen4],
+    notes: [
+      {
+        did: '범인처럼 플레이어가 보면 안 되는 정보를 서버만 읽는 표로 나눴습니다.',
+        detail:
+          '방, 참가자, 배정, 투표를 Supabase 표에 두고 표마다 RLS로 읽을 수 있는 사람을 정했습니다. 범인 같은 비밀은 따로 둔 표에 넣어, 브라우저에서 직접 조회해도 보이지 않게 했습니다.',
+      },
+    ],
+    outro: '',
+    links: [
+      { label: '서비스 보기', href: 'https://ikujo.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/IKUZO-org/ikujo' },
+    ],
   },
   {
-    ...example,
-    slug: 'example-b',
-    name: '예시 프로젝트 B',
-    year: 2025,
-    color: '#f7e4da',
-    cover: exampleB,
+    slug: 'taltal',
+    name: '탈탈',
+    year: 2026,
+    color: '#f59a4f',
+    cover: taltalCover,
     featured: true,
-    screens: [exampleBScreen1, exampleBScreen2, exampleBScreen3],
+    summary: '장 본 재료와 양을 넣으면, 그 재료를 여러 요리에 나눠 쓰는 요리 묶음을 추천하는 모바일 웹 서비스입니다.',
+    meta: [
+      { label: '기간', value: '2026.10 ~ 2026.11' },
+      { label: '인원', value: '1명' },
+      { label: '역할', value: '기획, 디자인, 개발' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [taltalScreen1, taltalScreen2, taltalScreen3, taltalScreen4, taltalScreen5],
+    notes: [],
+    outro: '',
+    links: [{ label: '서비스 보기', href: 'https://taltal.vercel.app' }],
   },
   {
-    ...example,
-    slug: 'example-c',
-    name: '예시 프로젝트 C',
-    year: 2025,
-    color: '#e6e2f4',
-    cover: exampleC,
+    slug: 'moddo',
+    name: 'MODDO',
+    year: 2026,
+    color: '#ffb27f',
+    cover: moddoCover,
     featured: false,
-    screens: [exampleCScreen1, exampleCScreen2, exampleCScreen3],
+    summary:
+      '모임이 끝난 뒤 정산하는 총무의 부담을 줄이는 서비스입니다. 지출을 참여자 수대로 나누고, 링크 하나로 정산을 공유합니다.',
+    meta: [
+      { label: '기간', value: '2025.01 — 2026.06' },
+      { label: '인원', value: '6명 (프론트엔드 2, 백엔드 2, 디자인 2)' },
+      { label: '역할', value: '프론트엔드' },
+      { label: '형태', value: '모바일 웹' },
+    ],
+    screens: [moddoScreen1, moddoScreen2, moddoScreen3, moddoScreen4],
+    notes: [
+      {
+        did: '지출 입력과 모임 생성 흐름의 단계를 URL에 담는 구조로 통일했습니다.',
+        detail:
+          '지출 입력은 모든 단계가 같은 URL이라 뒤로가기를 누르면 진행한 단계가 모두 사라졌고, 모임 생성은 단계마다 경로와 저장소가 달라 흐름을 따라가기 어려웠습니다. 단계는 URL에, 입력값은 history state에 두는 방식으로 두 흐름을 맞췄습니다.',
+      },
+      {
+        did: '지출 폼 여러 개를 하나의 폼으로 다루고, 검증 규칙을 Zod 스키마 하나로 모았습니다.',
+        detail:
+          '한 화면에 지출 폼이 여러 개 있고 폼마다 상태와 검증 코드가 따로 있어, 규칙을 고칠 때마다 놓치는 곳이 생겼습니다. 폼 목록을 useFieldArray로 다뤄 규칙을 한곳에서 관리합니다.',
+      },
+      {
+        did: '공유 링크로 들어온 참여자의 상태 분기를 페이지 진입 전 loader에서 처리했습니다.',
+        detail:
+          '참여자는 로그인과 프로필 여부에 따라 다른 화면으로 가야 합니다. useEffect로 처리하면 화면이 먼저 그려진 뒤에 이동해서, 인증과 진입 조건은 페이지에 들어가기 전에 확인하도록 했습니다.',
+      },
+      {
+        did: '에러 처리를 앱, 라우트, loader 단위의 Error Boundary로 나눠 한곳에 모았습니다.',
+        detail:
+          '화면마다 에러를 직접 처리해서 한 곳만 빠뜨려도 빈 화면이 남았습니다. 라우터가 라우트와 loader의 에러를 먼저 잡아 바깥 경계까지 오지 않아 경계를 셋으로 나눴고, 400과 409처럼 화면 안에서 안내할 에러는 따로 처리합니다.',
+      },
+      {
+        did: '디자인 토큰을 semantic 토큰만 꺼내는 타입 안전한 API로 분리하고, 공통 컴포넌트를 다시 설계했습니다.',
+        detail:
+          '토큰이 styled-components 테마에 묶여 재사용이 어려웠고, 없는 토큰을 써도 오류 없이 색만 깨졌습니다. 공통 컴포넌트 23개를 다시 설계하고, 단순 치환은 Claude Code 스킬로 바뀔 곳을 먼저 검토한 뒤 2주 만에 앱 전체에 반영했습니다.',
+      },
+      {
+        did: '개발 환경에서만 동작하는 MSW를 제안하고, 요청 단위로 실서버와 오갈 수 있게 했습니다.',
+        detail:
+          '요청마다 모킹 여부를 헤더로 정하고, 헤더가 없는 요청은 실서버로 그대로 보냅니다. 그래서 API가 배포된 뒤 발표까지 남은 3일 동안 모킹 API 12개를 실제 API로 바로 옮길 수 있었습니다.',
+      },
+    ],
+    outro: '',
+    links: [
+      { label: '서비스 보기', href: 'https://moddo.kr' },
+      { label: 'GitHub', href: 'https://github.com/moddo-kr/moddo-frontend' },
+    ],
+  },
+  {
+    slug: 'yoouyeon-plugins',
+    name: 'yoouyeon-plugins',
+    year: 2026,
+    color: '#72be95',
+    cover: pluginsCover,
+    featured: false,
+    summary:
+      '기술 아티클 학습과 알고리즘 풀이 기록처럼 반복되는 학습 과정을 자동화하는 Claude Code 플러그인 5개 모음입니다. 아티클 수집과 회상 인터뷰, LeetCode 풀이 기록, 한국어 문서와 커밋 메시지 작성을 맡습니다.',
+    meta: [
+      { label: '기간', value: '2026.07 — 진행 중' },
+      { label: '인원', value: '1명 (개인 프로젝트)' },
+      { label: '역할', value: '기획 · 설계 · 개발' },
+      { label: '형태', value: 'Claude Code 플러그인' },
+    ],
+    screens: [pluginsScreen1, pluginsScreen2, pluginsScreen3],
+    notes: [
+      {
+        did: '인터뷰 에이전트의 이해도 판정을 별도 채점 에이전트와 점수 스크립트로 나눴습니다.',
+        detail:
+          '회상 인터뷰를 진행하는 에이전트가 스스로 "충분히 이해했다"고 판정하다 보니 기준이 점점 느슨해졌습니다. 대화 맥락이 없는 채점 에이전트가 루브릭으로 점수를 매기고, 통과 여부는 스크립트가 점수로 정합니다.',
+      },
+      {
+        did: 'AI 판단이 필요 없는 RSS 수집을 에이전트 대신 스크립트로 옮겼습니다.',
+        detail:
+          '소스마다 에이전트를 띄우고 결과를 다시 합치느라 아티클 데이터가 모델 컨텍스트를 오갔고, 수집부터 알림까지 5분 가까이 걸렸습니다. 병렬로 수집하는 스크립트를 파이프로 묶어 데이터가 모델을 거치지 않게 했고, 이제 1분 안에 끝납니다.',
+      },
+      {
+        did: '매 세션 불러오는 플러그인 설명의 토큰을 측정해 꼭 필요한 설명만 남겼습니다.',
+        detail:
+          '세션이 시작될 때마다 모든 스킬과 에이전트의 설명이 컨텍스트에 올라가는데, 직접 부르지 않는 서브에이전트에도 호출 예시가 들어 있었습니다. 예시는 지우고 호출 정확도에 필요한 설명은 오히려 보강했습니다. 에이전트 2개를 없앤 것과 함께, 상시 토큰을 약 1,808에서 1,411로 22% 줄였습니다.',
+      },
+      {
+        did: '셀 수 있는 규칙은 스크립트가, 맥락이 필요한 규칙은 모델이 검사하도록 나눴습니다.',
+        detail:
+          '문서 규칙 검사를 모두 스크립트에 맡기자 실제 문서에서 127건을 잘못 걸러냈습니다. 볼드 개수처럼 셀 수 있는 규칙만 스크립트에 남기고, 문맥을 읽어야 하는 규칙은 모델이 판단합니다.',
+      },
+    ],
+    outro: '',
+    links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/claude-plugin' }],
+  },
+  {
+    slug: 'githru',
+    name: 'Githru',
+    year: 2024,
+    color: '#e680a6',
+    cover: githruCover,
+    featured: false,
+    summary:
+      'Git 로그를 시각화해 개발 히스토리를 쉽게 이해하도록 돕는 오픈소스 VS Code 확장 프로그램입니다. 오픈소스 컨트리뷰션 아카데미에서 로그 파싱 성능과 테스트를 맡았습니다.',
+    meta: [
+      { label: '기간', value: '2024.07 — 2024.11' },
+      { label: '참여', value: '오픈소스 컨트리뷰션 아카데미' },
+      { label: '역할', value: '컨트리뷰터' },
+      { label: '형태', value: 'VS Code 확장 프로그램' },
+    ],
+    screens: [githruScreen1, githruScreen2, githruScreen3],
+    notes: [
+      {
+        did: 'Git 로그 파싱을 구분자 기반 커스텀 포맷으로 바꿨습니다.',
+        detail:
+          '기존 파서는 로그를 줄 단위로 분류했다가 다시 합치는 방식이라 느리고 읽기 어려웠습니다. 필드마다 구분자를 넣은 포맷을 설계해 split만으로 파싱하게 했고, 커밋 1,000개 기준 파싱 시간이 44.78% 줄었습니다.',
+      },
+      {
+        did: '커밋 형태별 테스트 케이스를 설계해 리팩터링 중 빠진 본문 파싱을 찾아 고쳤습니다.',
+        detail:
+          '기존 테스트는 단순한 사례만 다뤘습니다. 실제 커밋 로그와 git log 매뉴얼을 보고 첫 커밋, 머지 커밋, 본문 없는 커밋 같은 경우를 더했고, 그 과정에서 메시지 본문을 파싱하지 않던 누락을 찾았습니다. parser.ts의 Branch coverage는 76.19%에서 80%로 올랐습니다.',
+      },
+    ],
+    outro: '',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/githru/githru-vscode-ext' },
+      {
+        label: 'PR 목록',
+        href: 'https://github.com/githru/githru-vscode-ext/pulls?q=is%3Apr+author%3Ayoouyeon',
+      },
+    ],
+  },
+  {
+    slug: 'peer',
+    name: 'peer',
+    year: 2024,
+    color: '#8d80ff',
+    cover: peerCover,
+    featured: false,
+    summary:
+      '42 Seoul 커뮤니티원이 프로젝트와 스터디 팀을 찾고 함께하기까지의 과정을 단순하게 잇는 팀 빌딩 플랫폼입니다. 쪽지와 팀 게시판 기능을 만들었습니다.',
+    meta: [
+      { label: '기간', value: '2023.11 — 2024.03' },
+      { label: '인원', value: '15명 (프론트엔드 7, 백엔드 6, 디자인 2)' },
+      { label: '역할', value: '프론트엔드' },
+      { label: '형태', value: '웹 서비스' },
+    ],
+    screens: [peerScreen1, peerScreen2, peerScreen3, peerScreen4],
+    notes: [
+      {
+        did: '이전 메시지를 불러와도 보던 위치가 유지되는 무한 스크롤 훅을 만들었습니다.',
+        detail:
+          '쪽지 대화에서 이전 메시지를 위로 불러오면 보던 위치가 튀었습니다. 불러오기 전후의 scrollHeight 차이만큼 스크롤을 되돌려 위치를 지키고, 이를 useSWRInfinite로 감싼 훅으로 만들어 팀 공지사항과 게시판에서도 씁니다.',
+      },
+      {
+        did: 'store를 팩토리 함수로 만들어 초기 상태를 테스트할 수 있게 했습니다.',
+        detail:
+          '팀 활동이 끝난 뒤 2025년에 혼자 리팩터링하며 한 일입니다. store가 import 시점에 localStorage를 읽어 테스트에서 모킹이 적용되지 않았습니다. 팩토리 함수로 생성 시점을 늦추고 의존성을 주입해, 저장된 값에 따라 초기 상태가 맞게 잡히는지 테스트합니다.',
+      },
+    ],
+    outro: '',
+    links: [{ label: 'GitHub', href: 'https://github.com/yoouyeon/Peer-Frontend' }],
   },
 ];
 
