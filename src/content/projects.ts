@@ -4,6 +4,10 @@ import githruScreen1 from './images/githru-screen-1.webp';
 import githruScreen2 from './images/githru-screen-2.webp';
 import githruScreen3 from './images/githru-screen-3.webp';
 import lastOneCover from './images/last-one-cover.webp';
+import lastOneScreen1 from './images/last-one-screen-1.webp';
+import lastOneScreen2 from './images/last-one-screen-2.webp';
+import lastOneScreen3 from './images/last-one-screen-3.webp';
+import lastOneScreen4 from './images/last-one-screen-4.webp';
 import moddoCover from './images/moddo-cover.webp';
 import peerCover from './images/peer-cover.webp';
 import peerScreen1 from './images/peer-screen-1.webp';
@@ -146,7 +150,7 @@ const list: Project[] = [
       { label: '역할', value: '기획, 개발' },
       { label: '형태', value: '모바일 웹' },
     ],
-    screens: [],
+    screens: [lastOneScreen1, lastOneScreen2, lastOneScreen3, lastOneScreen4],
     notes: [
       {
         did: '범인처럼 플레이어가 보면 안 되는 정보를 서버만 읽는 표로 나눴습니다.',
