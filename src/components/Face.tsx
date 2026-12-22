@@ -9,6 +9,13 @@ import { css } from 'styled-system/css';
 const SIZE = 240;
 // 모델 크기에 대한 안경 자리의 비율.
 const GLASSES = { min: [0.215, 0.2443, 0.7561], max: [0.7936, 0.5, 0.9786] };
+// 고개를 돌리는 최대 각도(라디안)와 따라가는 빠르기.
+const TURN = { x: 0.3, y: 0.5 };
+const EASE = 0.08;
+// 손가락을 뗀 뒤 정면으로 돌아오기까지 기다리는 시간.
+const RETURN_MS = 1000;
+
+const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 
 export default function Face() {
   const ref = useRef<HTMLDivElement>(null);
@@ -34,6 +41,7 @@ export default function Face() {
       model.position.sub(box.getCenter(new THREE.Vector3()));
       const head = new THREE.Group();
       head.add(model);
+      head.rotation.order = 'YXZ';
       head.scale.setScalar(2.2 / Math.max(size.x, size.y));
 
       const scene = new THREE.Scene();
@@ -48,7 +56,62 @@ export default function Face() {
 
       renderer.render(scene, camera);
 
+      // 커서나 화면을 쓸어 넘기는 손가락을 바라본다. 움직임 줄이기 설정에서는 정면만 본다.
+      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        stop = () => {
+          renderer.dispose();
+          canvas.remove();
+        };
+        return;
+      }
+      const target = { x: 0, y: 0 };
+      let frame = 0;
+      let back = 0;
+      const tick = () => {
+        head.rotation.x += (target.x - head.rotation.x) * EASE;
+        head.rotation.y += (target.y - head.rotation.y) * EASE;
+        renderer.render(scene, camera);
+        const done = Math.abs(target.x - head.rotation.x) < 0.001 && Math.abs(target.y - head.rotation.y) < 0.001;
+        frame = done ? 0 : requestAnimationFrame(tick);
+      };
+      const turn = (x: number, y: number) => {
+        target.x = x;
+        target.y = y;
+        if (!frame) frame = requestAnimationFrame(tick);
+      };
+      const look = (clientX: number, clientY: number) => {
+        const r = canvas.getBoundingClientRect();
+        const dx = (clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+        const dy = (clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+        turn(clamp(dy) * TURN.x, clamp(dx) * TURN.y);
+      };
+      // 터치는 아래 touch 이벤트가 맡는다. pointer 이벤트는 스크롤이 시작되면 끊긴다.
+      const onPointer = (e: PointerEvent) => {
+        if (e.pointerType !== 'touch') look(e.clientX, e.clientY);
+      };
+      const onTouch = (e: TouchEvent) => {
+        clearTimeout(back);
+        const t = e.touches[0];
+        if (t) look(t.clientX, t.clientY);
+      };
+      const onTouchEnd = () => {
+        clearTimeout(back);
+        back = window.setTimeout(() => turn(0, 0), RETURN_MS);
+      };
+      window.addEventListener('pointermove', onPointer);
+      window.addEventListener('touchstart', onTouch, { passive: true });
+      window.addEventListener('touchmove', onTouch, { passive: true });
+      window.addEventListener('touchend', onTouchEnd);
+      window.addEventListener('touchcancel', onTouchEnd);
+
       stop = () => {
+        window.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('touchstart', onTouch);
+        window.removeEventListener('touchmove', onTouch);
+        window.removeEventListener('touchend', onTouchEnd);
+        window.removeEventListener('touchcancel', onTouchEnd);
+        clearTimeout(back);
+        cancelAnimationFrame(frame);
         renderer.dispose();
         canvas.remove();
       };
