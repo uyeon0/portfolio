@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import Sparkle from '@/components/Sparkle';
 import { meta } from '@/content/site';
 import { token } from 'styled-system/tokens';
 import './globals.css';
@@ -30,6 +31,7 @@ export default function RootLayout({ children, modal }: Props) {
         {children}
         <Footer />
         {modal}
+        <Sparkle />
       </body>
     </html>
   );
