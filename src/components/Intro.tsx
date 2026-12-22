@@ -1,4 +1,5 @@
 import Face from '@/components/Face';
+import Orbit from '@/components/Orbit';
 import { profile } from '@/content/site';
 import { css } from 'styled-system/css';
 
@@ -6,6 +7,7 @@ export default function Intro() {
   return (
     <header className={intro}>
       <div className={stage}>
+        <Orbit />
         <Face />
       </div>
       <p className={role}>{profile.role}</p>
@@ -31,7 +33,7 @@ const intro = css({
   px: '24',
   textAlign: 'center',
 });
-const stage = css({ flex: '1', display: 'flex', alignItems: 'center', justifyContent: 'center' });
+const stage = css({ position: 'relative', flex: '1', display: 'flex', alignItems: 'center', justifyContent: 'center' });
 const role = css({ fontSize: 'sm', fontWeight: 'medium', color: 'muted', mb: '8' });
 const name = css({ fontSize: 'xl', fontWeight: 'bold', lineHeight: 'tight', letterSpacing: 'tight' });
 const motto = css({
