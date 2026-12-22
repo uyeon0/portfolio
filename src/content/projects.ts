@@ -39,7 +39,7 @@ const list: Project[] = [
     slug: 'moddo',
     name: 'MODDO',
     year: 2026,
-    color: '#ffeee3',
+    color: '#ffb27f',
     cover: moddoCover,
     featured: true,
     summary:
@@ -93,7 +93,7 @@ const list: Project[] = [
     slug: 'yoouyeon-plugins',
     name: 'yoouyeon-plugins',
     year: 2026,
-    color: '#e0eee5',
+    color: '#72be95',
     cover: pluginsCover,
     featured: true,
     summary:
@@ -134,7 +134,7 @@ const list: Project[] = [
     slug: 'githru',
     name: 'Githru',
     year: 2024,
-    color: '#f8e3ea',
+    color: '#e680a6',
     cover: githruCover,
     featured: false,
     summary:
@@ -171,7 +171,7 @@ const list: Project[] = [
     slug: 'peer',
     name: 'peer',
     year: 2024,
-    color: '#e8e4fa',
+    color: '#8d80ff',
     cover: peerCover,
     featured: false,
     summary:
