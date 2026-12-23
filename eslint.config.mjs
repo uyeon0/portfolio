@@ -27,5 +27,14 @@ export default defineConfig([
     },
   },
   prettier,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'drafts/**', 'styled-system/**']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+    'drafts/**',
+    'styled-system/**',
+    '.open-next/**',
+    '.wrangler/**',
+  ]),
 ]);

@@ -49,3 +49,8 @@ next-env.d.ts
 
 # Panda
 styled-system
+
+# Cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*
