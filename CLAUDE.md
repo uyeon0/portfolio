@@ -47,4 +47,4 @@ kocommit 규칙을 따른다. 다음 타입 하나만 더한다.
 - PR 본문은 `.github/pull_request_template.md`를 따른다.
 - 머지는 Merge commit으로 한다. 커밋을 뭉치지 않고 PR 단위를 기록에 남긴다.
 - CI(lint, 포맷, 타입, 빌드)가 통과해야 합친다. 로컬에서도 `npm run lint`, `npm run format:check`, `npm run typecheck`를 확인한다.
-- 배포는 Netlify GitHub 연동이 맡는다. PR마다 미리보기, `main`에 합치면 실제 배포.
+- 배포는 Cloudflare Workers GitHub 연동이 맡는다. 브랜치마다 미리보기, `main`에 합치면 실제 배포. 빌드는 OpenNext(`npx opennextjs-cloudflare build`)로 한다.
